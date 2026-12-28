@@ -106,6 +106,8 @@ export const api = {
 
   // Dashboard
   getDashboard: () => request<DashboardData>('/api/dashboard'),
+  generateLearningPath: (topic: string) => request<{ subject: string; overview: string; examTopics: { name: string; description: string; difficulty: string; priority: string }[]; completeTopics: { name: string; description: string; difficulty: string; priority: string }[] }>('/api/learning-path/generate', { method: 'POST', body: JSON.stringify({ topic }) }),
+  saveLearningTopics: (subject: string, topics: string[]) => request<{ subject: Subject; notes: Note[]; noteGenerationWarning?: string }>('/api/learning-path/save', { method: 'POST', body: JSON.stringify({ subject, topics }) }),
 
   // Subjects
   getSubjects: () => request<Subject[]>('/api/subjects'),
@@ -160,9 +162,10 @@ export const api = {
     request<{ success: boolean }>(`/api/tasks/${id}`, {
       method: 'DELETE',
     }),
-  generateAIStudyPlan: () =>
+  generateAIStudyPlan: (startDate: string) =>
     request<{ scheduleSummary: string; tasks: StudyTask[] }>('/api/study-plan/generate', {
       method: 'POST',
+      body: JSON.stringify({ startDate }),
     }),
 
   // Notes

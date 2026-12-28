@@ -18,6 +18,37 @@ import {
 import { api } from '../../api/client';
 import { AIConversation, AIMessage } from '../../types';
 
+
+// Renders AI-generated fenced code with a language label and one-click copy.
+const TutorCodeBlock: React.FC<{ code: string; language: string }> = ({ code, language }) => {
+  const [copied, setCopied] = useState(false);
+
+  const copyCode = async () => {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  return (
+    <div className="my-4 overflow-hidden rounded-xl border border-slate-700 bg-slate-950">
+      <div className="flex items-center justify-between border-b border-slate-800 bg-slate-900 px-3 py-2">
+        <span className="text-[10px] font-semibold uppercase tracking-wider text-indigo-300">
+          {language || 'Code'}
+        </span>
+        <button type="button" onClick={copyCode} className="flex items-center gap-1.5 text-[11px] text-slate-400 transition-colors hover:text-white" aria-label="Copy code">
+          {copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+          {copied ? 'Copied' : 'Copy code'}
+        </button>
+      </div>
+      <pre className="overflow-x-auto p-4 text-xs leading-6 text-slate-100 sm:text-sm"><code>{code}</code></pre>
+    </div>
+  );
+};
+
 export const AITutorView: React.FC = () => {
   const [conversations, setConversations] = useState<AIConversation[]>([]);
   const [currentConversationId, setCurrentConversationId] = useState<string | null>(null);
@@ -299,7 +330,29 @@ I'm here to help you truly understand tough concepts, prepare for university exa
 
                   {/* Markdown content container */}
                   <div className="markdown-body prose prose-invert prose-xs sm:prose-sm max-w-none text-slate-200">
-                    <Markdown>{msg.content}</Markdown>
+                    <Markdown
+                      components={{
+                        pre: ({ children }) => {
+                          const codeChild = React.Children.toArray(children).find(React.isValidElement) as
+                            | React.ReactElement<{ className?: string; children?: React.ReactNode }>
+                            | undefined;
+                          if (!codeChild) {
+                            return <pre className="overflow-x-auto rounded-xl bg-slate-950 p-3">{children}</pre>;
+                          }
+                          const className = codeChild.props.className || '';
+                          const language = className.match(/language-([\w-]+)/)?.[1] || 'code';
+                          const code = String(codeChild.props.children ?? '').replace(/\n$/, '');
+                          return <TutorCodeBlock code={code} language={language} />;
+                        },
+                        code: ({ className, children, ...props }) => (
+                          <code className={`${className || ''} rounded bg-slate-800/80 px-1 py-0.5 text-indigo-200`} {...props}>
+                            {children}
+                          </code>
+                        ),
+                      }}
+                    >
+                      {msg.content}
+                    </Markdown>
                   </div>
 
                   {/* Copy response action */}

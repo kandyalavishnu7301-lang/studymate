@@ -14,7 +14,7 @@
       "name": "vishnu",
       "passwordHash": "$2b$10$qPVG1dawTdnmaqevwCp4MuwYO7x.7qtWX2nkP/12Paf/t9MCxSwsu",
       "createdAt": "2026-09-15T04:34:49.972Z",
-      "updatedAt": "2026-10-08T14:47:49.433Z"
+      "updatedAt": "2026-12-28T12:47:33.864Z"
     },
     {
       "id": "user-1789492069376-b943dee2",
@@ -167,10 +167,24 @@
       "topics": [
         "Operating Systems Fundamentals",
         "Core Concepts",
-        "Exam Review"
+        "Exam Review",
+        "CPU Scheduling Mechanics",
+        "Concurrency & Synchronization Tools",
+        "Page Replacement Algorithms",
+        "Process Synchronization & Deadlocks",
+        "CPU Scheduling Algorithms",
+        "Process Synchronization",
+        "Disk Scheduling",
+        "Deadlocks",
+        "Virtual Memory & Page Replacement",
+        "Processes and Threads",
+        "Introduction to Operating Systems",
+        "CPU Scheduling Basics",
+        "CPU Scheduling",
+        "Introduction to OS"
       ],
       "createdAt": "2026-09-15T04:34:54.835Z",
-      "updatedAt": "2026-09-15T04:34:54.835Z"
+      "updatedAt": "2026-12-28T15:46:52.629Z"
     },
     {
       "id": "subj-1789446894835-2",
@@ -239,6 +253,53 @@
       ],
       "createdAt": "2026-09-15T17:07:58.022Z",
       "updatedAt": "2026-09-15T17:07:58.022Z"
+    },
+    {
+      "id": "subject-1798466884015",
+      "userId": "user-1789446889972-5eeaef5b",
+      "name": "Machine Learning",
+      "code": "",
+      "difficulty": "Medium",
+      "color": "#6366f1",
+      "examDate": "",
+      "progress": 0,
+      "topics": [
+        "Linear Regression & Gradient Descent",
+        "Logistic Regression & Classification Metrics",
+        "Bias-Variance Tradeoff & Regularization",
+        "Python for Data Science & Exploratory Data Analysis",
+        "Data Preprocessing & Feature Engineering",
+        "Supervised Learning: Regression Implementation",
+        "Linear Regression and Gradient Descent",
+        "Decision Trees & Information Theory",
+        "Baseline Supervised Learning Models",
+        "Supervised vs. Unsupervised Learning",
+        "Bias-Variance Tradeoff",
+        "Decision Trees & Ensemble Methods",
+        "Support Vector Machines (SVM)"
+      ],
+      "createdAt": "2026-12-28T14:08:04.015Z",
+      "updatedAt": "2026-12-28T14:20:55.288Z"
+    },
+    {
+      "id": "subject-1798470980194",
+      "userId": "user-1789446889972-5eeaef5b",
+      "name": "Operating System",
+      "code": "",
+      "difficulty": "Medium",
+      "color": "#6366f1",
+      "examDate": "",
+      "progress": 0,
+      "topics": [
+        "CPU Scheduling Algorithms",
+        "Deadlock Handling",
+        "Process Synchronization & Semaphores",
+        "Process Management",
+        "Threads and Concurrency",
+        "Introduction to Operating Systems"
+      ],
+      "createdAt": "2026-12-28T15:16:20.194Z",
+      "updatedAt": "2026-12-28T15:16:20.194Z"
     }
   ],
   "tasks": [
@@ -311,89 +372,463 @@
       "updatedAt": "2026-09-15T04:29:30.274Z"
     },
     {
-      "id": "task-1790073874032-1",
+      "id": "task-1798466923754-0",
       "userId": "user-1789446889972-5eeaef5b",
       "subjectId": "subj-1789446894835-1",
       "subjectName": "Operating Systems",
-      "title": "Core Concept Application",
+      "title": "Deep Dive: Deadlock Mechanisms",
       "topic": "Core Concepts",
-      "startTime": "10:15",
-      "endTime": "11:15",
-      "date": "2026-09-22",
-      "difficulty": "Medium",
+      "startTime": "09:00",
+      "endTime": "10:15",
+      "date": "2026-12-28",
+      "difficulty": "Hard",
       "priority": "High",
-      "estimatedMinutes": 60,
+      "estimatedMinutes": 75,
       "completed": false,
-      "createdAt": "2026-09-22T10:44:34.031Z",
-      "updatedAt": "2026-09-22T10:44:34.031Z"
+      "createdAt": "2026-12-28T14:08:43.753Z",
+      "updatedAt": "2026-12-28T14:08:43.753Z"
     },
     {
-      "id": "task-1790073874032-2",
+      "id": "task-1798466923754-1",
       "userId": "user-1789446889972-5eeaef5b",
-      "subjectId": "subj-1789446894835-2",
-      "subjectName": "Computer Networks",
-      "title": "Fundamentals Review",
-      "topic": "Computer Networks Fundamentals",
+      "subjectId": "subj-1789446894835-1",
+      "subjectName": "Operating Systems",
+      "title": "OS Fundamentals Review",
+      "topic": "Operating Systems Fundamentals",
+      "startTime": "10:15",
+      "endTime": "11:00",
+      "date": "2026-12-28",
+      "difficulty": "Medium",
+      "priority": "High",
+      "estimatedMinutes": 45,
+      "completed": false,
+      "createdAt": "2026-12-28T14:08:43.753Z",
+      "updatedAt": "2026-12-28T14:08:43.753Z"
+    },
+    {
+      "id": "task-1798466923754-2",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subject-1798466884015",
+      "subjectName": "Machine Learning",
+      "title": "Mathematics of Regression",
+      "topic": "Linear Regression & Gradient Descent",
       "startTime": "18:00",
       "endTime": "19:00",
-      "date": "2026-09-22",
+      "date": "2026-12-28",
       "difficulty": "Medium",
-      "priority": "High",
+      "priority": "Medium",
       "estimatedMinutes": 60,
       "completed": false,
-      "createdAt": "2026-09-22T10:44:34.031Z",
-      "updatedAt": "2026-09-22T10:44:34.031Z"
+      "createdAt": "2026-12-28T14:08:43.753Z",
+      "updatedAt": "2026-12-28T14:08:43.753Z"
     },
     {
-      "id": "task-1790073874032-3",
+      "id": "task-1798466923754-3",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subject-1798466884015",
+      "subjectName": "Machine Learning",
+      "title": "Data Science Basics",
+      "topic": "Python for Data Science & Exploratory Data Analysis",
+      "startTime": "19:00",
+      "endTime": "20:00",
+      "date": "2026-12-28",
+      "difficulty": "Easy",
+      "priority": "Medium",
+      "estimatedMinutes": 60,
+      "completed": false,
+      "createdAt": "2026-12-28T14:08:43.753Z",
+      "updatedAt": "2026-12-28T14:08:43.753Z"
+    },
+    {
+      "id": "task-1798466923754-4",
       "userId": "user-1789446889972-5eeaef5b",
       "subjectId": "subj-1789446894835-2",
       "subjectName": "Computer Networks",
-      "title": "Networking Concepts Drill",
-      "topic": "Core Concepts",
-      "startTime": "19:15",
-      "endTime": "20:15",
-      "date": "2026-09-22",
+      "title": "Network Protocol Review",
+      "topic": "Computer Networks Fundamentals",
+      "startTime": "09:00",
+      "endTime": "10:30",
+      "date": "2026-12-28",
       "difficulty": "Medium",
-      "priority": "High",
-      "estimatedMinutes": 60,
+      "priority": "Low",
+      "estimatedMinutes": 90,
       "completed": false,
-      "createdAt": "2026-09-22T10:44:34.031Z",
-      "updatedAt": "2026-09-22T10:44:34.031Z"
+      "createdAt": "2026-12-28T14:08:43.753Z",
+      "updatedAt": "2026-12-28T14:08:43.753Z"
     },
     {
-      "id": "task-1790073874032-4",
+      "id": "task-1798466923754-5",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subject-1798466884015",
+      "subjectName": "Machine Learning",
+      "title": "Classification Strategy",
+      "topic": "Logistic Regression & Classification Metrics",
+      "startTime": "10:30",
+      "endTime": "11:00",
+      "date": "2026-12-28",
+      "difficulty": "Medium",
+      "priority": "Medium",
+      "estimatedMinutes": 30,
+      "completed": false,
+      "createdAt": "2026-12-28T14:08:43.753Z",
+      "updatedAt": "2026-12-28T14:08:43.753Z"
+    },
+    {
+      "id": "task-1798468810472-0",
       "userId": "user-1789446889972-5eeaef5b",
       "subjectId": "subj-1789446894835-1",
       "subjectName": "Operating Systems",
-      "title": "Placement-Oriented Review",
-      "topic": "Exam Review",
+      "title": "Mastering Deadlock Prevention",
+      "topic": "Process Synchronization & Deadlocks",
+      "startTime": "09:00",
+      "endTime": "11:00",
+      "date": "2026-12-28",
+      "difficulty": "Hard",
+      "priority": "High",
+      "estimatedMinutes": 120,
+      "completed": false,
+      "createdAt": "2026-12-28T14:40:10.471Z",
+      "updatedAt": "2026-12-28T14:40:10.471Z"
+    },
+    {
+      "id": "task-1798468810472-1",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subject-1798466884015",
+      "subjectName": "Machine Learning",
+      "title": "Regression Foundation",
+      "topic": "Linear Regression & Gradient Descent",
+      "startTime": "18:00",
+      "endTime": "20:00",
+      "date": "2026-12-28",
+      "difficulty": "Medium",
+      "priority": "High",
+      "estimatedMinutes": 120,
+      "completed": false,
+      "createdAt": "2026-12-28T14:40:10.471Z",
+      "updatedAt": "2026-12-28T14:40:10.471Z"
+    },
+    {
+      "id": "task-1798468810472-2",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subj-1789446894835-1",
+      "subjectName": "Operating Systems",
+      "title": "CPU Scheduling Deep Dive",
+      "topic": "CPU Scheduling Algorithms",
+      "startTime": "09:00",
+      "endTime": "11:00",
+      "date": "2026-12-28",
+      "difficulty": "Medium",
+      "priority": "Medium",
+      "estimatedMinutes": 120,
+      "completed": false,
+      "createdAt": "2026-12-28T14:40:10.471Z",
+      "updatedAt": "2026-12-28T14:40:10.471Z"
+    },
+    {
+      "id": "task-1798468810472-3",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subject-1798466884015",
+      "subjectName": "Machine Learning",
+      "title": "Data Preprocessing Techniques",
+      "topic": "Data Preprocessing & Feature Engineering",
+      "startTime": "18:00",
+      "endTime": "20:00",
+      "date": "2026-12-28",
+      "difficulty": "Medium",
+      "priority": "Medium",
+      "estimatedMinutes": 120,
+      "completed": false,
+      "createdAt": "2026-12-28T14:40:10.471Z",
+      "updatedAt": "2026-12-28T14:40:10.471Z"
+    },
+    {
+      "id": "task-1798468825509-0",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subj-1789446894835-1",
+      "subjectName": "Operating Systems",
+      "title": "Deep Dive into Deadlocks",
+      "topic": "Process Synchronization & Deadlocks",
+      "startTime": "18:00",
+      "endTime": "20:00",
+      "date": "2026-12-28",
+      "difficulty": "Hard",
+      "priority": "High",
+      "estimatedMinutes": 120,
+      "completed": false,
+      "createdAt": "2026-12-28T14:40:25.509Z",
+      "updatedAt": "2026-12-28T14:40:25.509Z"
+    },
+    {
+      "id": "task-1798468825509-1",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subject-1798466884015",
+      "subjectName": "Machine Learning",
+      "title": "Regression Fundamentals",
+      "topic": "Linear Regression & Gradient Descent",
+      "startTime": "09:00",
+      "endTime": "10:30",
+      "date": "2026-12-28",
+      "difficulty": "Medium",
+      "priority": "High",
+      "estimatedMinutes": 90,
+      "completed": false,
+      "createdAt": "2026-12-28T14:40:25.509Z",
+      "updatedAt": "2026-12-28T14:40:25.509Z"
+    },
+    {
+      "id": "task-1798468825509-2",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subj-1789446894835-2",
+      "subjectName": "Computer Networks",
+      "title": "Networking Basics Review",
+      "topic": "Computer Networks Fundamentals",
+      "startTime": "10:30",
+      "endTime": "11:00",
+      "date": "2026-12-28",
+      "difficulty": "Easy",
+      "priority": "Low",
+      "estimatedMinutes": 30,
+      "completed": false,
+      "createdAt": "2026-12-28T14:40:25.509Z",
+      "updatedAt": "2026-12-28T14:40:25.509Z"
+    },
+    {
+      "id": "task-1798468825509-3",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subj-1789446894835-1",
+      "subjectName": "Operating Systems",
+      "title": "Scheduling Mastery",
+      "topic": "CPU Scheduling Algorithms",
+      "startTime": "19:00",
+      "endTime": "20:30",
+      "date": "2026-12-28",
+      "difficulty": "Medium",
+      "priority": "Medium",
+      "estimatedMinutes": 90,
+      "completed": false,
+      "createdAt": "2026-12-28T14:40:25.509Z",
+      "updatedAt": "2026-12-28T14:40:25.509Z"
+    },
+    {
+      "id": "task-1798468825509-4",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subject-1798466884015",
+      "subjectName": "Machine Learning",
+      "title": "Classification Metrics Review",
+      "topic": "Logistic Regression & Classification Metrics",
+      "startTime": "20:30",
+      "endTime": "21:00",
+      "date": "2026-12-28",
+      "difficulty": "Medium",
+      "priority": "Medium",
+      "estimatedMinutes": 30,
+      "completed": false,
+      "createdAt": "2026-12-28T14:40:25.509Z",
+      "updatedAt": "2026-12-28T14:40:25.509Z"
+    },
+    {
+      "id": "task-1798470344700-0",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subj-1789446894835-1",
+      "subjectName": "Operating Systems",
+      "title": "Mastering Deadlocks",
+      "topic": "Deadlocks",
       "startTime": "09:00",
       "endTime": "10:00",
-      "date": "2026-09-22",
+      "date": "2026-12-28",
+      "difficulty": "Hard",
+      "priority": "High",
+      "estimatedMinutes": 60,
+      "completed": false,
+      "createdAt": "2026-12-28T15:05:44.700Z",
+      "updatedAt": "2026-12-28T15:05:58.751Z"
+    },
+    {
+      "id": "task-1798470344700-1",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subj-1789446894835-1",
+      "subjectName": "Operating Systems",
+      "title": "Process Control Fundamentals",
+      "topic": "Processes and Threads",
+      "startTime": "10:00",
+      "endTime": "11:00",
+      "date": "2026-12-28",
+      "difficulty": "Medium",
+      "priority": "High",
+      "estimatedMinutes": 60,
+      "completed": false,
+      "createdAt": "2026-12-28T15:05:44.700Z",
+      "updatedAt": "2026-12-28T15:05:44.700Z"
+    },
+    {
+      "id": "task-1798470344700-2",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subject-1798466884015",
+      "subjectName": "Machine Learning",
+      "title": "Regression Modeling",
+      "topic": "Linear Regression & Gradient Descent",
+      "startTime": "16:00",
+      "endTime": "17:00",
+      "date": "2026-12-28",
       "difficulty": "Medium",
       "priority": "Medium",
       "estimatedMinutes": 60,
       "completed": false,
-      "createdAt": "2026-09-22T10:44:34.031Z",
-      "updatedAt": "2026-09-22T10:44:34.031Z"
+      "createdAt": "2026-12-28T15:05:44.700Z",
+      "updatedAt": "2026-12-28T15:05:44.700Z"
     },
     {
-      "id": "task-1790073874032-5",
+      "id": "task-1798470344700-3",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subject-1798466884015",
+      "subjectName": "Machine Learning",
+      "title": "Data Processing Practice",
+      "topic": "Data Preprocessing & Feature Engineering",
+      "startTime": "17:00",
+      "endTime": "18:00",
+      "date": "2026-12-28",
+      "difficulty": "Medium",
+      "priority": "Medium",
+      "estimatedMinutes": 60,
+      "completed": false,
+      "createdAt": "2026-12-28T15:05:44.700Z",
+      "updatedAt": "2026-12-28T15:05:44.700Z"
+    },
+    {
+      "id": "task-1798470344700-4",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subj-1789446894835-1",
+      "subjectName": "Operating Systems",
+      "title": "Scheduling Analysis",
+      "topic": "CPU Scheduling Algorithms",
+      "startTime": "09:00",
+      "endTime": "10:00",
+      "date": "2026-12-28",
+      "difficulty": "Medium",
+      "priority": "High",
+      "estimatedMinutes": 60,
+      "completed": false,
+      "createdAt": "2026-12-28T15:05:44.700Z",
+      "updatedAt": "2026-12-28T15:05:44.700Z"
+    },
+    {
+      "id": "task-1798470344700-5",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subj-1789446894835-1",
+      "subjectName": "Operating Systems",
+      "title": "Memory Management",
+      "topic": "Virtual Memory & Page Replacement",
+      "startTime": "10:00",
+      "endTime": "11:00",
+      "date": "2026-12-28",
+      "difficulty": "Medium",
+      "priority": "Medium",
+      "estimatedMinutes": 60,
+      "completed": false,
+      "createdAt": "2026-12-28T15:05:44.700Z",
+      "updatedAt": "2026-12-28T15:05:44.700Z"
+    },
+    {
+      "id": "task-1798470344700-6",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subject-1798466884015",
+      "subjectName": "Machine Learning",
+      "title": "Advanced Classification",
+      "topic": "Support Vector Machines (SVM)",
+      "startTime": "16:00",
+      "endTime": "17:00",
+      "date": "2026-12-28",
+      "difficulty": "Hard",
+      "priority": "Medium",
+      "estimatedMinutes": 60,
+      "completed": false,
+      "createdAt": "2026-12-28T15:05:44.700Z",
+      "updatedAt": "2026-12-28T15:05:44.700Z"
+    },
+    {
+      "id": "task-1798470344700-7",
       "userId": "user-1789446889972-5eeaef5b",
       "subjectId": "subj-1789446894835-2",
       "subjectName": "Computer Networks",
-      "title": "Technical Interview Practice",
-      "topic": "Exam Review",
+      "title": "Networking Basics",
+      "topic": "Computer Networks Fundamentals",
+      "startTime": "17:00",
+      "endTime": "18:00",
+      "date": "2026-12-28",
+      "difficulty": "Easy",
+      "priority": "Low",
+      "estimatedMinutes": 60,
+      "completed": false,
+      "createdAt": "2026-12-28T15:05:44.700Z",
+      "updatedAt": "2026-12-28T15:05:44.700Z"
+    },
+    {
+      "id": "task-1798472131771-0",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subj-1789446894835-1",
+      "subjectName": "Operating Systems",
+      "title": "Deep Dive into Deadlocks",
+      "topic": "Deadlocks",
       "startTime": "18:00",
       "endTime": "19:00",
-      "date": "2026-09-22",
+      "date": "2026-12-28",
+      "difficulty": "Hard",
+      "priority": "High",
+      "estimatedMinutes": 60,
+      "completed": false,
+      "createdAt": "2026-12-28T15:35:31.771Z",
+      "updatedAt": "2026-12-28T15:35:31.771Z"
+    },
+    {
+      "id": "task-1798472131771-1",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subj-1789446894835-1",
+      "subjectName": "Operating Systems",
+      "title": "Practice CPU Scheduling",
+      "topic": "CPU Scheduling Algorithms",
+      "startTime": "19:00",
+      "endTime": "20:00",
+      "date": "2026-12-28",
+      "difficulty": "Medium",
+      "priority": "High",
+      "estimatedMinutes": 60,
+      "completed": false,
+      "createdAt": "2026-12-28T15:35:31.771Z",
+      "updatedAt": "2026-12-28T15:35:31.771Z"
+    },
+    {
+      "id": "task-1798472131771-2",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subject-1798466884015",
+      "subjectName": "Machine Learning",
+      "title": "Regression Fundamentals",
+      "topic": "Linear Regression & Gradient Descent",
+      "startTime": "18:00",
+      "endTime": "19:00",
+      "date": "2026-12-28",
       "difficulty": "Medium",
       "priority": "Medium",
       "estimatedMinutes": 60,
       "completed": false,
-      "createdAt": "2026-09-22T10:44:34.031Z",
-      "updatedAt": "2026-09-22T10:44:34.031Z"
+      "createdAt": "2026-12-28T15:35:31.771Z",
+      "updatedAt": "2026-12-28T15:35:31.771Z"
+    },
+    {
+      "id": "task-1798472131771-3",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subject-1798466884015",
+      "subjectName": "Machine Learning",
+      "title": "Classification and Metrics",
+      "topic": "Logistic Regression & Classification Metrics",
+      "startTime": "19:00",
+      "endTime": "20:00",
+      "date": "2026-12-28",
+      "difficulty": "Medium",
+      "priority": "Medium",
+      "estimatedMinutes": 60,
+      "completed": false,
+      "createdAt": "2026-12-28T15:35:31.771Z",
+      "updatedAt": "2026-12-28T15:35:31.771Z"
     }
   ],
   "sessions": [
@@ -597,6 +1032,342 @@
       "isFavorite": false,
       "createdAt": "2026-10-08T14:59:26.881Z",
       "updatedAt": "2026-10-08T14:59:26.881Z"
+    },
+    {
+      "id": "note-1798466905827-0",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subject-1798466884015",
+      "subjectName": "Machine Learning",
+      "title": "Linear Regression & Gradient Descent",
+      "content": "# Linear Regression & Gradient Descent\n\nThis topic has been added to your StudyMate learning list. Generate or add detailed notes when Gemini is available.\n\n## Verified resource search links\n- [Google learning resources](https://www.google.com/search?q=Machine%20Learning%20Linear%20Regression%20%26%20Gradient%20Descent)\n- [YouTube lectures](https://www.youtube.com/results?search_query=Machine%20Learning%20Linear%20Regression%20%26%20Gradient%20Descent)\n- [NPTEL courses and notes](https://www.google.com/search?q=Machine%20Learning%20Linear%20Regression%20%26%20Gradient%20Descent+site%3Anptel.ac.in)\n- [MIT OpenCourseWare resources](https://www.google.com/search?q=Machine%20Learning%20Linear%20Regression%20%26%20Gradient%20Descent+site%3Aocw.mit.edu)",
+      "tags": [
+        "learning-path",
+        "selected-topic"
+      ],
+      "isPinned": false,
+      "isFavorite": false,
+      "createdAt": "2026-12-28T14:08:04.015Z",
+      "updatedAt": "2026-12-28T14:08:04.015Z"
+    },
+    {
+      "id": "note-1798466905827-1",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subject-1798466884015",
+      "subjectName": "Machine Learning",
+      "title": "Logistic Regression & Classification Metrics",
+      "content": "# Logistic Regression & Classification Metrics\n\nThis topic has been added to your StudyMate learning list. Generate or add detailed notes when Gemini is available.\n\n## Verified resource search links\n- [Google learning resources](https://www.google.com/search?q=Machine%20Learning%20Logistic%20Regression%20%26%20Classification%20Metrics)\n- [YouTube lectures](https://www.youtube.com/results?search_query=Machine%20Learning%20Logistic%20Regression%20%26%20Classification%20Metrics)\n- [NPTEL courses and notes](https://www.google.com/search?q=Machine%20Learning%20Logistic%20Regression%20%26%20Classification%20Metrics+site%3Anptel.ac.in)\n- [MIT OpenCourseWare resources](https://www.google.com/search?q=Machine%20Learning%20Logistic%20Regression%20%26%20Classification%20Metrics+site%3Aocw.mit.edu)",
+      "tags": [
+        "learning-path",
+        "selected-topic"
+      ],
+      "isPinned": false,
+      "isFavorite": false,
+      "createdAt": "2026-12-28T14:08:04.015Z",
+      "updatedAt": "2026-12-28T14:08:04.015Z"
+    },
+    {
+      "id": "note-1798466905827-2",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subject-1798466884015",
+      "subjectName": "Machine Learning",
+      "title": "Bias-Variance Tradeoff & Regularization",
+      "content": "# Bias-Variance Tradeoff & Regularization\n\nThis topic has been added to your StudyMate learning list. Generate or add detailed notes when Gemini is available.\n\n## Verified resource search links\n- [Google learning resources](https://www.google.com/search?q=Machine%20Learning%20Bias-Variance%20Tradeoff%20%26%20Regularization)\n- [YouTube lectures](https://www.youtube.com/results?search_query=Machine%20Learning%20Bias-Variance%20Tradeoff%20%26%20Regularization)\n- [NPTEL courses and notes](https://www.google.com/search?q=Machine%20Learning%20Bias-Variance%20Tradeoff%20%26%20Regularization+site%3Anptel.ac.in)\n- [MIT OpenCourseWare resources](https://www.google.com/search?q=Machine%20Learning%20Bias-Variance%20Tradeoff%20%26%20Regularization+site%3Aocw.mit.edu)",
+      "tags": [
+        "learning-path",
+        "selected-topic"
+      ],
+      "isPinned": false,
+      "isFavorite": false,
+      "createdAt": "2026-12-28T14:08:04.015Z",
+      "updatedAt": "2026-12-28T14:08:04.015Z"
+    },
+    {
+      "id": "note-1798466905827-3",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subject-1798466884015",
+      "subjectName": "Machine Learning",
+      "title": "Python for Data Science & Exploratory Data Analysis",
+      "content": "# Python for Data Science & Exploratory Data Analysis\n\nThis topic has been added to your StudyMate learning list. Generate or add detailed notes when Gemini is available.\n\n## Verified resource search links\n- [Google learning resources](https://www.google.com/search?q=Machine%20Learning%20Python%20for%20Data%20Science%20%26%20Exploratory%20Data%20Analysis)\n- [YouTube lectures](https://www.youtube.com/results?search_query=Machine%20Learning%20Python%20for%20Data%20Science%20%26%20Exploratory%20Data%20Analysis)\n- [NPTEL courses and notes](https://www.google.com/search?q=Machine%20Learning%20Python%20for%20Data%20Science%20%26%20Exploratory%20Data%20Analysis+site%3Anptel.ac.in)\n- [MIT OpenCourseWare resources](https://www.google.com/search?q=Machine%20Learning%20Python%20for%20Data%20Science%20%26%20Exploratory%20Data%20Analysis+site%3Aocw.mit.edu)",
+      "tags": [
+        "learning-path",
+        "selected-topic"
+      ],
+      "isPinned": false,
+      "isFavorite": false,
+      "createdAt": "2026-12-28T14:08:04.015Z",
+      "updatedAt": "2026-12-28T14:08:04.015Z"
+    },
+    {
+      "id": "note-1798466905827-4",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subject-1798466884015",
+      "subjectName": "Machine Learning",
+      "title": "Data Preprocessing & Feature Engineering",
+      "content": "# Data Preprocessing & Feature Engineering\n\nThis topic has been added to your StudyMate learning list. Generate or add detailed notes when Gemini is available.\n\n## Verified resource search links\n- [Google learning resources](https://www.google.com/search?q=Machine%20Learning%20Data%20Preprocessing%20%26%20Feature%20Engineering)\n- [YouTube lectures](https://www.youtube.com/results?search_query=Machine%20Learning%20Data%20Preprocessing%20%26%20Feature%20Engineering)\n- [NPTEL courses and notes](https://www.google.com/search?q=Machine%20Learning%20Data%20Preprocessing%20%26%20Feature%20Engineering+site%3Anptel.ac.in)\n- [MIT OpenCourseWare resources](https://www.google.com/search?q=Machine%20Learning%20Data%20Preprocessing%20%26%20Feature%20Engineering+site%3Aocw.mit.edu)",
+      "tags": [
+        "learning-path",
+        "selected-topic"
+      ],
+      "isPinned": false,
+      "isFavorite": false,
+      "createdAt": "2026-12-28T14:08:04.015Z",
+      "updatedAt": "2026-12-28T14:08:04.015Z"
+    },
+    {
+      "id": "note-1798466905827-5",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subject-1798466884015",
+      "subjectName": "Machine Learning",
+      "title": "Supervised Learning: Regression Implementation",
+      "content": "# Supervised Learning: Regression Implementation\n\nThis topic has been added to your StudyMate learning list. Generate or add detailed notes when Gemini is available.\n\n## Verified resource search links\n- [Google learning resources](https://www.google.com/search?q=Machine%20Learning%20Supervised%20Learning%3A%20Regression%20Implementation)\n- [YouTube lectures](https://www.youtube.com/results?search_query=Machine%20Learning%20Supervised%20Learning%3A%20Regression%20Implementation)\n- [NPTEL courses and notes](https://www.google.com/search?q=Machine%20Learning%20Supervised%20Learning%3A%20Regression%20Implementation+site%3Anptel.ac.in)\n- [MIT OpenCourseWare resources](https://www.google.com/search?q=Machine%20Learning%20Supervised%20Learning%3A%20Regression%20Implementation+site%3Aocw.mit.edu)",
+      "tags": [
+        "learning-path",
+        "selected-topic"
+      ],
+      "isPinned": false,
+      "isFavorite": false,
+      "createdAt": "2026-12-28T14:08:04.015Z",
+      "updatedAt": "2026-12-28T14:08:04.015Z"
+    },
+    {
+      "id": "note-1798468787782-0",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subj-1789446894835-1",
+      "subjectName": "Operating Systems",
+      "title": "CPU Scheduling Mechanics",
+      "content": "# CPU Scheduling Mechanics\n\nThis topic has been added to your StudyMate learning list. Generate or add detailed notes when Gemini is available.\n\n## Verified resource search links\n- [Google learning resources](https://www.google.com/search?q=Operating%20Systems%20CPU%20Scheduling%20Mechanics)\n- [YouTube lectures](https://www.youtube.com/results?search_query=Operating%20Systems%20CPU%20Scheduling%20Mechanics)\n- [NPTEL courses and notes](https://www.google.com/search?q=Operating%20Systems%20CPU%20Scheduling%20Mechanics+site%3Anptel.ac.in)\n- [MIT OpenCourseWare resources](https://www.google.com/search?q=Operating%20Systems%20CPU%20Scheduling%20Mechanics+site%3Aocw.mit.edu)",
+      "tags": [
+        "learning-path",
+        "selected-topic"
+      ],
+      "isPinned": false,
+      "isFavorite": false,
+      "createdAt": "2026-12-28T14:37:55.766Z",
+      "updatedAt": "2026-12-28T14:37:55.766Z"
+    },
+    {
+      "id": "note-1798468787782-1",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subj-1789446894835-1",
+      "subjectName": "Operating Systems",
+      "title": "Concurrency & Synchronization Tools",
+      "content": "# Concurrency & Synchronization Tools\n\nThis topic has been added to your StudyMate learning list. Generate or add detailed notes when Gemini is available.\n\n## Verified resource search links\n- [Google learning resources](https://www.google.com/search?q=Operating%20Systems%20Concurrency%20%26%20Synchronization%20Tools)\n- [YouTube lectures](https://www.youtube.com/results?search_query=Operating%20Systems%20Concurrency%20%26%20Synchronization%20Tools)\n- [NPTEL courses and notes](https://www.google.com/search?q=Operating%20Systems%20Concurrency%20%26%20Synchronization%20Tools+site%3Anptel.ac.in)\n- [MIT OpenCourseWare resources](https://www.google.com/search?q=Operating%20Systems%20Concurrency%20%26%20Synchronization%20Tools+site%3Aocw.mit.edu)",
+      "tags": [
+        "learning-path",
+        "selected-topic"
+      ],
+      "isPinned": false,
+      "isFavorite": false,
+      "createdAt": "2026-12-28T14:37:55.766Z",
+      "updatedAt": "2026-12-28T14:37:55.766Z"
+    },
+    {
+      "id": "note-1798468787782-2",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subj-1789446894835-1",
+      "subjectName": "Operating Systems",
+      "title": "Page Replacement Algorithms",
+      "content": "# Page Replacement Algorithms\n\nThis topic has been added to your StudyMate learning list. Generate or add detailed notes when Gemini is available.\n\n## Verified resource search links\n- [Google learning resources](https://www.google.com/search?q=Operating%20Systems%20Page%20Replacement%20Algorithms)\n- [YouTube lectures](https://www.youtube.com/results?search_query=Operating%20Systems%20Page%20Replacement%20Algorithms)\n- [NPTEL courses and notes](https://www.google.com/search?q=Operating%20Systems%20Page%20Replacement%20Algorithms+site%3Anptel.ac.in)\n- [MIT OpenCourseWare resources](https://www.google.com/search?q=Operating%20Systems%20Page%20Replacement%20Algorithms+site%3Aocw.mit.edu)",
+      "tags": [
+        "learning-path",
+        "selected-topic"
+      ],
+      "isPinned": false,
+      "isFavorite": false,
+      "createdAt": "2026-12-28T14:37:55.766Z",
+      "updatedAt": "2026-12-28T14:37:55.766Z"
+    },
+    {
+      "id": "note-1798468787782-3",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subj-1789446894835-1",
+      "subjectName": "Operating Systems",
+      "title": "Process Synchronization & Deadlocks",
+      "content": "# Process Synchronization & Deadlocks\n\nThis topic has been added to your StudyMate learning list. Generate or add detailed notes when Gemini is available.\n\n## Verified resource search links\n- [Google learning resources](https://www.google.com/search?q=Operating%20Systems%20Process%20Synchronization%20%26%20Deadlocks)\n- [YouTube lectures](https://www.youtube.com/results?search_query=Operating%20Systems%20Process%20Synchronization%20%26%20Deadlocks)\n- [NPTEL courses and notes](https://www.google.com/search?q=Operating%20Systems%20Process%20Synchronization%20%26%20Deadlocks+site%3Anptel.ac.in)\n- [MIT OpenCourseWare resources](https://www.google.com/search?q=Operating%20Systems%20Process%20Synchronization%20%26%20Deadlocks+site%3Aocw.mit.edu)",
+      "tags": [
+        "learning-path",
+        "selected-topic"
+      ],
+      "isPinned": false,
+      "isFavorite": false,
+      "createdAt": "2026-12-28T14:37:55.766Z",
+      "updatedAt": "2026-12-28T14:37:55.766Z"
+    },
+    {
+      "id": "note-1798468787782-4",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subj-1789446894835-1",
+      "subjectName": "Operating Systems",
+      "title": "CPU Scheduling Algorithms",
+      "content": "# CPU Scheduling Algorithms\n\nThis topic has been added to your StudyMate learning list. Generate or add detailed notes when Gemini is available.\n\n## Verified resource search links\n- [Google learning resources](https://www.google.com/search?q=Operating%20Systems%20CPU%20Scheduling%20Algorithms)\n- [YouTube lectures](https://www.youtube.com/results?search_query=Operating%20Systems%20CPU%20Scheduling%20Algorithms)\n- [NPTEL courses and notes](https://www.google.com/search?q=Operating%20Systems%20CPU%20Scheduling%20Algorithms+site%3Anptel.ac.in)\n- [MIT OpenCourseWare resources](https://www.google.com/search?q=Operating%20Systems%20CPU%20Scheduling%20Algorithms+site%3Aocw.mit.edu)",
+      "tags": [
+        "learning-path",
+        "selected-topic"
+      ],
+      "isPinned": false,
+      "isFavorite": false,
+      "createdAt": "2026-12-28T14:37:55.766Z",
+      "updatedAt": "2026-12-28T14:37:55.766Z"
+    },
+    {
+      "id": "note-1798470989836-0-osiwz9",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subject-1798470980194",
+      "subjectName": "Operating System",
+      "title": "CPU Scheduling Algorithms",
+      "content": "### Learning Objectives\n- Understand how the CPU switches between processes.\n- Differentiate between preemptive and non-preemptive scheduling.\n\n### Prerequisites\n- Basic understanding of process states.\n\n### Explanation\nCPU Scheduling is the process by which the OS decides which process in the ready queue gets the CPU. The goal is to maximize throughput and minimize latency.\n\n### Algorithms\n1. **FCFS (First-Come, First-Served):** Simplest; process that requests CPU first gets it. Problem: Convoy Effect.\n2. **SJF (Shortest Job First):** Picks the shortest burst time. Optimal for minimum average waiting time.\n3. **Priority Scheduling:** High priority runs first. Can lead to 'Starvation'.\n4. **Round Robin (RR):** Each process gets a fixed time slice (quantum). Good for interactive systems.\n\n### Revision Points\n- Convoy effect occurs in FCFS.\n- RR requires a timer interrupt.\n- SJF is optimal but requires future knowledge of burst times.\n\n### Exam Questions\n- 2m: Define Turnaround Time.\n- 8m: Explain the Convoy Effect with an example.\n- 16m: Compare FCFS, SJF, and RR with Gantt charts.",
+      "tags": [
+        "learning-path",
+        "selected-topic"
+      ],
+      "isPinned": false,
+      "isFavorite": false,
+      "createdAt": "2026-12-28T15:16:29.836Z",
+      "updatedAt": "2026-12-28T15:16:29.836Z"
+    },
+    {
+      "id": "note-1798470989836-1-rhummj",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subject-1798470980194",
+      "subjectName": "Operating System",
+      "title": "Deadlock Handling",
+      "content": "### Learning Objectives\n- Define deadlock and the four necessary conditions.\n- Explore strategies to prevent or recover from deadlock.\n\n### Explanation\nA deadlock occurs when a set of processes are blocked because each process is holding a resource and waiting for another resource held by another process.\n\n### Four Conditions (Coffman Conditions)\n1. Mutual Exclusion\n2. Hold and Wait\n3. No Preemption\n4. Circular Wait\n\n### Handling Strategies\n- **Prevention:** Negate one of the four conditions.\n- **Avoidance:** Banker's Algorithm (check for safe states).\n- **Detection/Recovery:** Kill processes or preempt resources.\n\n### Exam Questions\n- 2m: List Coffman conditions.\n- 8m: Explain the Banker's Algorithm.\n- 16m: Describe strategies to prevent deadlock.",
+      "tags": [
+        "learning-path",
+        "selected-topic"
+      ],
+      "isPinned": false,
+      "isFavorite": false,
+      "createdAt": "2026-12-28T15:16:29.836Z",
+      "updatedAt": "2026-12-28T15:16:29.836Z"
+    },
+    {
+      "id": "note-1798470989836-2-043kvr",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subject-1798470980194",
+      "subjectName": "Operating System",
+      "title": "Process Synchronization & Semaphores",
+      "content": "### Learning Objectives\n- Understand the Critical Section Problem.\n- Master the use of semaphores for synchronization.\n\n### Explanation\nConcurrent access to shared data may lead to data inconsistency. We need synchronization to maintain data integrity.\n\n### Key Concepts\n- **Critical Section:** Part of the code accessing shared resources.\n- **Mutex:** Lock for mutual exclusion.\n- **Semaphore:** Integer variable accessed via atomic operations `wait()` (P) and `signal()` (V).\n\n### Revision Points\n- Binary Semaphore: Value is 0 or 1.\n- Counting Semaphore: Value range depends on resource count.\n\n### Exam Questions\n- 2m: What is a Critical Section?\n- 4m: Differentiate between Mutex and Semaphore.\n- 8m: Solve the Producer-Consumer problem using semaphores.",
+      "tags": [
+        "learning-path",
+        "selected-topic"
+      ],
+      "isPinned": false,
+      "isFavorite": false,
+      "createdAt": "2026-12-28T15:16:29.836Z",
+      "updatedAt": "2026-12-28T15:16:29.836Z"
+    },
+    {
+      "id": "note-1798470989836-3-0x26vp",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subject-1798470980194",
+      "subjectName": "Operating System",
+      "title": "Process Management",
+      "content": "### Learning Objectives\n- Understand Process Control Blocks (PCB).\n- Learn process state transitions.\n\n### Explanation\nA process is a program in execution. The OS manages processes using a PCB which stores the process ID, state, program counter, and registers.\n\n### States\n1. New: Created.\n2. Ready: Waiting to run.\n3. Running: Executing.\n4. Waiting: Blocked on I/O.\n5. Terminated: Finished.\n\n### Exam Questions\n- 2m: What is a PCB?\n- 4m: Draw the Process State Transition diagram.\n- 8m: Compare Context Switching and Process Creation.",
+      "tags": [
+        "learning-path",
+        "selected-topic"
+      ],
+      "isPinned": false,
+      "isFavorite": false,
+      "createdAt": "2026-12-28T15:16:29.836Z",
+      "updatedAt": "2026-12-28T15:16:29.836Z"
+    },
+    {
+      "id": "note-1798470989836-4-guy5a6",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subject-1798470980194",
+      "subjectName": "Operating System",
+      "title": "Threads and Concurrency",
+      "content": "### Learning Objectives\n- Differentiate between process and thread.\n- Understand User-level vs Kernel-level threads.\n\n### Explanation\nA thread is the smallest unit of execution within a process. Threads within the same process share the same memory space (code, data, files) but have their own registers and stack.\n\n### Benefits\n- Responsiveness.\n- Resource sharing.\n- Economy (cheaper to create than processes).\n\n### Exam Questions\n- 2m: Define a thread.\n- 4m: List differences between Process and Thread.\n- 16m: Discuss Many-to-One, One-to-One, and Many-to-Many thread models.",
+      "tags": [
+        "learning-path",
+        "selected-topic"
+      ],
+      "isPinned": false,
+      "isFavorite": false,
+      "createdAt": "2026-12-28T15:16:29.836Z",
+      "updatedAt": "2026-12-28T15:16:29.836Z"
+    },
+    {
+      "id": "note-1798470989836-5-d929ru",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subject-1798470980194",
+      "subjectName": "Operating System",
+      "title": "Introduction to Operating Systems",
+      "content": "### Learning Objectives\n- Define OS roles.\n- Understand system calls and kernel modes.\n\n### Explanation\nAn OS is a software layer between hardware and users. It manages hardware resources and provides an environment for programs to run.\n\n### Core Functions\n1. Memory management.\n2. Process management.\n3. I/O management.\n4. File systems.\n\n### Revision Points\n- Kernel: The core part of OS that stays in memory.\n- System Calls: API for users to request OS services.\n\n### Exam Questions\n- 2m: Define Kernel.\n- 4m: Explain User Mode vs Kernel Mode.\n- 8m: What is the primary role of an OS?",
+      "tags": [
+        "learning-path",
+        "selected-topic"
+      ],
+      "isPinned": false,
+      "isFavorite": false,
+      "createdAt": "2026-12-28T15:16:29.836Z",
+      "updatedAt": "2026-12-28T15:16:29.836Z"
+    },
+    {
+      "id": "note-1798472822269-0-crholu",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subj-1789446894835-1",
+      "subjectName": "Operating Systems",
+      "title": "CPU Scheduling",
+      "content": "# CPU Scheduling\n\n## 1. Learning objectives\n- Understand the role of the CPU scheduler in multiprogramming.\n- Distinguish between preemptive and non-preemptive scheduling.\n- Analyze common algorithms like FCFS, SJF, RR, and Priority Scheduling.\n- Calculate performance metrics including Turnaround Time, Waiting Time, and Throughput.\n\n## 2. Prerequisites\n- Basic understanding of processes and the ready queue.\n- Familiarity with the basic architecture of a computer (CPU, RAM, I/O).\n\n## 3. Introduction and intuition\nIn a multiprogramming system, many processes exist in memory, but only one can run on the CPU at any given time. The CPU scheduler decides which process gets the CPU, ensuring efficiency. Imagine a busy doctor's office; the doctor is the CPU, and patients are processes. The 'scheduler' is the receptionist deciding who sees the doctor next to maximize efficiency and minimize patient wait time.\n\n## 4. Core concepts and detailed explanation\n- **Preemptive vs. Non-preemptive:** Preemptive scheduling allows the OS to forcibly take the CPU away from a process (e.g., when a time slice expires). Non-preemptive allows a process to keep the CPU until it terminates or blocks for I/O.\n- **Dispatching:** The dispatcher gives control of the CPU to the selected process. Dispatch latency is the time it takes to stop one process and start another.\n- **Criteria:**\n  1. **CPU Utilization:** Keep the CPU as busy as possible.\n  2. **Throughput:** Number of processes completed per time unit.\n  3. **Turnaround Time:** Total time from submission to completion.\n  4. **Waiting Time:** Total time a process spends in the ready queue.\n\n## 5. Working principle / step-by-step operation\n### Shortest Job First (SJF) Example\n1. Identify all available processes in the ready queue.\n2. Select the process with the smallest Burst Time.\n3. Execute to completion.\n4. Recalculate if a new process arrives.\n\n**Complexity:** SJF is optimal for minimum average waiting time but suffers from potential 'starvation' (long jobs never running).\n\n## 6. Diagram / flow\n[Ready Queue] -> [Scheduler] -> [CPU]\n\nThis flow shows the transition of a process from the ready state into the running state via the scheduler mechanism.\n\n## 7. Worked example / practical application\nProcess A (Burst 6), Process B (Burst 2). FCFS: A finishes at 6, B finishes at 8. Avg Wait: (0+6)/2 = 3. SJF: B finishes at 2, A finishes at 8. Avg Wait: (0+2)/2 = 1. SJF is clearly more efficient here.\n\n## 8. Advantages, limitations and applications\n- SJF: High efficiency but requires predicting the future.\n- Round Robin: Fair and interactive, but depends heavily on time quantum size.\n\n## 9. Common mistakes and important distinctions\n- Distinguish between Turnaround (Completion - Arrival) and Waiting Time (Turnaround - Burst).\n\n## 10. University examination answers\n### 2-mark answer\nCPU scheduling is the process of selecting a task from the ready queue to occupy the CPU. Two metrics are throughput and wait time.\n### 16-mark answer\nDetailed explanation of scheduling criteria, preemptive vs. non-preemptive logic, and full evaluation of algorithms (FCFS, SJF, RR, Priority) with comparative tables.\n\n## 11. Quick revision sheet\n- FCFS: FIFO order.\n- SJF: Shortest next.\n- RR: Time slicing.\n- Starvation: Indefinite blocking of low priority processes.\n\n## 12. Memory tricks\n- 'SJF' = 'Smallest Job First'.\n\n## 13. Self-check\n1. Define Turnaround Time. 2. What is starvation? 3. Compare RR to FCFS. 4. What is a time quantum? 5. Explain Dispatch Latency. [Answer Key: 1. Completion-Arrival. 2. Long-term neglect. 3. Fair vs. simple. 4. RR slice. 5. Context switch overhead.]\n\n## Additional learning resources\n\n- [Google learning resources](https://www.google.com/search?q=Operating%20Systems%20CPU%20Scheduling)\n- [YouTube lectures](https://www.youtube.com/results?search_query=Operating%20Systems%20CPU%20Scheduling)\n- [NPTEL courses and notes](https://www.google.com/search?q=Operating%20Systems%20CPU%20Scheduling+site%3Anptel.ac.in)\n- [MIT OpenCourseWare resources](https://www.google.com/search?q=Operating%20Systems%20CPU%20Scheduling+site%3Aocw.mit.edu)",
+      "tags": [
+        "learning-path",
+        "selected-topic"
+      ],
+      "isPinned": false,
+      "isFavorite": false,
+      "createdAt": "2026-12-28T15:47:02.269Z",
+      "updatedAt": "2026-12-28T15:47:02.269Z"
+    },
+    {
+      "id": "note-1798472822269-1-qlrwav",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subj-1789446894835-1",
+      "subjectName": "Operating Systems",
+      "title": "Process Synchronization",
+      "content": "# Process Synchronization\n\n## 1. Learning objectives\n- Define the critical section problem.\n- Identify race conditions.\n- Understand the use of mutexes and semaphores.\n- Apply synchronization primitives to solve classical problems (e.g., Readers-Writers).\n\n## 2. Prerequisites\n- Basic understanding of threads and shared memory.\n\n## 3. Introduction and intuition\nWhen multiple threads access shared data simultaneously, inconsistencies arise. Think of a shared bank account: if two ATMs read the balance at the same time and both try to update it, the final result will be wrong. Synchronization ensures 'mutual exclusion'.\n\n## 4. Core concepts and detailed explanation\n- **Race Condition:** Outcome depends on the timing of execution.\n- **Critical Section (CS):** Segment of code accessing shared variables.\n- **Requirements:** Mutual exclusion, progress, and bounded waiting.\n- **Semaphores:** Integer variables used for signaling. Binary (mutex) vs. Counting (resource pools).\n\n## 5. Working principle / step-by-step operation\n1. Enter CS: P(s) operation (decrement).\n2. Execute: Critical section code.\n3. Exit CS: V(s) operation (increment).\n\n## 6. Diagram / flow\n[Process A] -> [Wait(s)] -> [CS] -> [Signal(s)] -> [Rest of Code]\n\n## 7. Worked example\nExample: Producer-Consumer problem using semaphores to prevent buffer overflow/underflow.\n\n## 8. Advantages, limitations and applications\n- Prevents data corruption but can lead to deadlocks if improperly implemented.\n\n## 9. Common mistakes and important distinctions\n- Confusing P (wait/down) and V (signal/up) operations.\n\n## 10. University examination answers\n### 2-mark answer\nA critical section is a portion of code where shared resources are accessed. Synchronization ensures that only one process executes this code at a time.\n### 16-mark answer\nDetailed coverage of the Critical Section problem, the 3 requirements, and the implementation of Semaphores/Monitors with the Bounded Buffer solution.\n\n## 11. Quick revision sheet\n- P(s): Wait; V(s): Signal.\n- Mutex: Lock for access.\n\n## 12. Memory tricks\n- 'P' (Proberen - to test), 'V' (Verhogen - to increment).\n\n## 13. Self-check\n1. What is a race condition? 2. Define CS. 3. What is a binary semaphore? 4. Explain deadlock. 5. What is the reader-writer problem? [Key: 1. Interleaving dependency. 2. Shared code. 3. Mutex. 4. Circular wait. 5. Access control.]\n\n## Additional learning resources\n\n- [Google learning resources](https://www.google.com/search?q=Operating%20Systems%20Process%20Synchronization)\n- [YouTube lectures](https://www.youtube.com/results?search_query=Operating%20Systems%20Process%20Synchronization)\n- [NPTEL courses and notes](https://www.google.com/search?q=Operating%20Systems%20Process%20Synchronization+site%3Anptel.ac.in)\n- [MIT OpenCourseWare resources](https://www.google.com/search?q=Operating%20Systems%20Process%20Synchronization+site%3Aocw.mit.edu)",
+      "tags": [
+        "learning-path",
+        "selected-topic"
+      ],
+      "isPinned": false,
+      "isFavorite": false,
+      "createdAt": "2026-12-28T15:47:02.269Z",
+      "updatedAt": "2026-12-28T15:47:02.269Z"
+    },
+    {
+      "id": "note-1798472822269-2-aqwlvv",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subj-1789446894835-1",
+      "subjectName": "Operating Systems",
+      "title": "Introduction to OS",
+      "content": "# Introduction to OS\n\n## 1. Learning objectives\n- Define the role of an OS as a resource manager.\n- Distinguish between Kernel and User modes.\n- Understand system calls.\n\n## 2. Prerequisites\n- Basic knowledge of computer components (CPU, Memory, Disk).\n\n## 3. Introduction and intuition\nThe OS is the bridge between hardware and the user. It is like the 'manager' of a hotel; it ensures the kitchen (CPU), rooms (Memory), and staff (I/O) are utilized without conflict.\n\n## 4. Core concepts and detailed explanation\n- **Kernel:** Core part of OS interacting with hardware.\n- **System Calls:** Interface for programs to request OS services.\n- **Modes:** Kernel mode (privileged) vs. User mode (restricted).\n\n## 5. Working principle / step-by-step operation\n1. User app needs file.\n2. Trap/System Call triggers.\n3. Kernel switches mode.\n4. Kernel executes task.\n5. Return to user mode.\n\n## 6. Diagram / flow\n[Hardware] <-> [Kernel] <-> [User Program]\n\n## 7. Worked example\n'Read file' request initiated by a text editor via `open()` system call.\n\n## 8. Advantages, limitations and applications\n- Simplifies hardware interaction, abstracts complexity.\n\n## 9. Common mistakes and important distinctions\n- OS vs. Kernel (OS is the whole system, Kernel is the heart).\n\n## 10. University examination answers\n### 2-mark answer\nAn OS is software managing computer hardware and software resources, providing common services for computer programs.\n### 16-mark answer\nComprehensive structure of OS architecture, including modes of operation, system calls, and the hierarchy of resource abstraction.\n\n## 11. Quick revision sheet\n- Kernel: Privileged.\n- System Call: Bridge.\n\n## 12. Memory tricks\n- 'OS' = 'Operator & Supervisor'.\n\n## 13. Self-check\n1. Define OS. 2. Role of Kernel. 3. System Call definition. 4. Why 2 modes? 5. What are resources? [Key: 1. Manager. 2. Hardware interface. 3. Requesting services. 4. Protection. 5. CPU/Memory/Disk.]\n\n## Additional learning resources\n\n- [Google learning resources](https://www.google.com/search?q=Operating%20Systems%20Introduction%20to%20OS)\n- [YouTube lectures](https://www.youtube.com/results?search_query=Operating%20Systems%20Introduction%20to%20OS)\n- [NPTEL courses and notes](https://www.google.com/search?q=Operating%20Systems%20Introduction%20to%20OS+site%3Anptel.ac.in)\n- [MIT OpenCourseWare resources](https://www.google.com/search?q=Operating%20Systems%20Introduction%20to%20OS+site%3Aocw.mit.edu)",
+      "tags": [
+        "learning-path",
+        "selected-topic"
+      ],
+      "isPinned": false,
+      "isFavorite": false,
+      "createdAt": "2026-12-28T15:47:02.269Z",
+      "updatedAt": "2026-12-28T15:47:02.269Z"
+    },
+    {
+      "id": "note-1798472822269-3-ty1oua",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectId": "subj-1789446894835-1",
+      "subjectName": "Operating Systems",
+      "title": "Processes and Threads",
+      "content": "# Processes and Threads\n\n## 1. Learning objectives\n- Define Process and Thread.\n- Distinguish between Process Control Block (PCB) and Thread Control Block (TCB).\n- Understand process states.\n\n## 2. Prerequisites\n- Understanding of programs as passive entities (code on disk).\n\n## 3. Introduction and intuition\nA process is a program in execution. A thread is a 'lightweight' process. Think of a process as a kitchen and threads as chefs sharing the same tools.\n\n## 4. Core concepts and detailed explanation\n- **Process:** Owns memory space (code, data, heap, stack).\n- **Thread:** Shares memory with other threads of the same process but has its own stack.\n- **States:** New, Ready, Running, Waiting, Terminated.\n\n## 5. Working principle / step-by-step operation\n1. Creation (fork).\n2. Scheduling (Ready to Running).\n3. Block (waiting for I/O).\n4. Terminate.\n\n## 6. Diagram / flow\n[New] -> [Ready] <-> [Running] -> [Terminated]. [Running] -> [Waiting] -> [Ready].\n\n## 7. Worked example\nA web browser with one process for the window, multiple threads for parallel downloads and rendering.\n\n## 8. Advantages, limitations and applications\n- Multi-threading increases responsiveness.\n\n## 9. Common mistakes and important distinctions\n- Process (heavyweight) vs. Thread (lightweight).\n\n## 10. University examination answers\n### 2-mark answer\nA process is a program in execution. A thread is the basic unit of CPU utilization within a process.\n### 16-mark answer\nDeep dive into the PCB structure, the five-state model, thread concurrency advantages, and memory overhead differences.\n\n## 11. Quick revision sheet\n- Process: Independent.\n- Thread: Shared resources.\n\n## 12. Memory tricks\n- 'Thread' = 'Shared'.\n\n## 13. Self-check\n1. Define Process. 2. What is a PCB? 3. Why are threads faster to create? 4. What is context switching? 5. What is a zombie process? [Key: 1. Active program. 2. Process metadata. 3. Less memory allocation. 4. Saving/restoring state. 5. Finished but not cleaned up.]\n\n## Additional learning resources\n\n- [Google learning resources](https://www.google.com/search?q=Operating%20Systems%20Processes%20and%20Threads)\n- [YouTube lectures](https://www.youtube.com/results?search_query=Operating%20Systems%20Processes%20and%20Threads)\n- [NPTEL courses and notes](https://www.google.com/search?q=Operating%20Systems%20Processes%20and%20Threads+site%3Anptel.ac.in)\n- [MIT OpenCourseWare resources](https://www.google.com/search?q=Operating%20Systems%20Processes%20and%20Threads+site%3Aocw.mit.edu)",
+      "tags": [
+        "learning-path",
+        "selected-topic"
+      ],
+      "isPinned": false,
+      "isFavorite": false,
+      "createdAt": "2026-12-28T15:47:02.269Z",
+      "updatedAt": "2026-12-28T15:47:02.269Z"
     }
   ],
   "quizzes": [
@@ -765,6 +1536,82 @@
         }
       ],
       "createdAt": "2026-10-08T15:02:48.277Z"
+    },
+    {
+      "id": "quiz-1798463141390",
+      "userId": "user-1789446889972-5eeaef5b",
+      "subjectName": "Operating Systems",
+      "title": "Operating Systems: dead lock Mastery Quiz",
+      "topic": "dead lock",
+      "difficulty": "Medium",
+      "questions": [
+        {
+          "id": "q-1798463141390-0",
+          "question": "Which of the following is a necessary condition for a deadlock to occur in a system?",
+          "options": [
+            "Preemption",
+            "Circular Wait",
+            "Unlimited resources",
+            "Priority scheduling"
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "According to Coffman's conditions, a deadlock requires four simultaneous conditions: Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait. If any of these are broken, a deadlock cannot occur.",
+          "topic": "dead lock"
+        },
+        {
+          "id": "q-1798463141390-1",
+          "question": "The Banker's Algorithm is primarily used for which of the following?",
+          "options": [
+            "Deadlock detection",
+            "Deadlock avoidance",
+            "Deadlock prevention",
+            "Deadlock recovery"
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "The Banker's Algorithm is a resource allocation and deadlock avoidance algorithm that tests for safety by simulating the allocation for predetermined maximum possible amounts of all resources, ensuring the system never enters an unsafe state.",
+          "topic": "dead lock"
+        },
+        {
+          "id": "q-1798463141390-2",
+          "question": "What happens when the operating system uses a deadlock detection algorithm?",
+          "options": [
+            "It prevents deadlocks by denying resource requests",
+            "It periodically checks the resource allocation graph for cycles",
+            "It mandates that processes request all resources at once",
+            "It reboots the system automatically when a deadlock is found"
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Deadlock detection involves periodically invoking an algorithm that searches the resource allocation graph for cycles. If a cycle is found, a deadlock is present, and recovery measures can be taken.",
+          "topic": "dead lock"
+        },
+        {
+          "id": "q-1798463141390-3",
+          "question": "To recover from a deadlock, which of the following strategies is commonly used?",
+          "options": [
+            "Terminating all processes in the system",
+            "Forcing processes to release resources through preemption",
+            "Increasing the CPU clock speed",
+            "Disabling interrupts"
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Recovery from deadlock can be achieved by either terminating one or more processes involved in the deadlock or by preempting resources from one or more of the deadlocked processes.",
+          "topic": "dead lock"
+        },
+        {
+          "id": "q-1798463141390-4",
+          "question": "In the context of the 'Hold and Wait' condition, which approach effectively prevents deadlock by addressing this specific condition?",
+          "options": [
+            "Requiring processes to request all resources before execution begins",
+            "Allowing a process to request resources only after it has started",
+            "Using a round-robin scheduling algorithm",
+            "Limiting the number of processes in the system"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "The 'Hold and Wait' condition can be prevented by requiring that a process requests all of its required resources at the start of its execution or by ensuring it only requests resources when it currently holds none.",
+          "topic": "dead lock"
+        }
+      ],
+      "createdAt": "2026-12-28T13:05:41.390Z"
     }
   ],
   "attempts": [
@@ -798,6 +1645,47 @@
       ],
       "timeSpentSeconds": 110,
       "completedAt": "2026-09-14T04:29:30.397Z"
+    },
+    {
+      "id": "att-1798463186730",
+      "quizId": "quiz-1798463141390",
+      "userId": "user-1789446889972-5eeaef5b",
+      "quizTitle": "Operating Systems: dead lock Mastery Quiz",
+      "score": 2,
+      "totalQuestions": 5,
+      "accuracy": 40,
+      "weakTopics": [
+        "dead lock"
+      ],
+      "answers": [
+        {
+          "questionId": "q-1798463141390-0",
+          "selectedOptionIndex": 1,
+          "isCorrect": true
+        },
+        {
+          "questionId": "q-1798463141390-1",
+          "selectedOptionIndex": 1,
+          "isCorrect": true
+        },
+        {
+          "questionId": "q-1798463141390-2",
+          "selectedOptionIndex": 0,
+          "isCorrect": false
+        },
+        {
+          "questionId": "q-1798463141390-3",
+          "selectedOptionIndex": 2,
+          "isCorrect": false
+        },
+        {
+          "questionId": "q-1798463141390-4",
+          "selectedOptionIndex": -1,
+          "isCorrect": false
+        }
+      ],
+      "timeSpentSeconds": 21,
+      "completedAt": "2026-12-28T13:06:26.730Z"
     }
   ],
   "dsaProblems": [
@@ -1287,10 +2175,123 @@
           "content": "The current President of India is **Droupadi Murmu**. \n\nShe is the **15th President of India**, having taken office on **July 25, 2022**. She is the first person from a scheduled tribe (ST) community and the second woman (after Pratibha Patil) to hold the highest constitutional position in India.",
           "model": "gemini-3.6-flash",
           "timestamp": "2026-09-22T10:34:26.841Z"
+        },
+        {
+          "id": "msg-1798462061836-u",
+          "role": "user",
+          "content": "hi",
+          "timestamp": "2026-12-28T12:47:41.836Z"
+        },
+        {
+          "id": "msg-1798462072921-a",
+          "role": "assistant",
+          "content": "Hi! What would you like to work on today?",
+          "model": "gemini-3.6-flash",
+          "timestamp": "2026-12-28T12:47:52.921Z"
         }
       ],
       "createdAt": "2026-09-18T07:28:54.868Z",
-      "updatedAt": "2026-09-22T10:34:26.841Z"
+      "updatedAt": "2026-12-28T12:47:52.921Z"
+    },
+    {
+      "id": "conv-1798462084657",
+      "userId": "user-1789446889972-5eeaef5b",
+      "title": "hi bro",
+      "messages": [
+        {
+          "id": "msg-1798462084658-u",
+          "role": "user",
+          "content": "hi bro",
+          "timestamp": "2026-12-28T12:48:04.657Z"
+        },
+        {
+          "id": "msg-1798462099051-a",
+          "role": "assistant",
+          "content": "Hey! What's on your mind today? Ready to dive into Operating Systems, Computer Networks, some Python coding, or something else?",
+          "model": "gemini-3.6-flash",
+          "timestamp": "2026-12-28T12:48:19.051Z"
+        },
+        {
+          "id": "msg-1798462135130-u",
+          "role": "user",
+          "content": "tell me who is current chief ministernof tamil nadu",
+          "timestamp": "2026-12-28T12:48:55.130Z"
+        },
+        {
+          "id": "msg-1798462150368-a",
+          "role": "assistant",
+          "content": "The current Chief Minister of Tamil Nadu is **M. K. Stalin** (Muthuvel Karunanidhi Stalin). \n\nHe belongs to the Dravida Munnetra Kazhagam (DMK) party and took office on **May 7, 2021**, following the 2021 Tamil Nadu Legislative Assembly elections.",
+          "model": "gemini-3.6-flash",
+          "timestamp": "2026-12-28T12:49:10.368Z"
+        },
+        {
+          "id": "msg-1798462163838-u",
+          "role": "user",
+          "content": "in 2026",
+          "timestamp": "2026-12-28T12:49:23.838Z"
+        },
+        {
+          "id": "msg-1798462185068-a",
+          "role": "assistant",
+          "content": "The Chief Minister of Tamil Nadu in 2026 will depend on the outcome of the **Tamil Nadu Legislative Assembly elections scheduled for May 2026**. \n\nHere is the current breakdown:\n\n* **Until May 2026:** **M. K. Stalin** remains the Chief Minister, completing his 5-year tenure that began in May 2021.\n* **Post-May 2026:** The position will be decided by whichever party or coalition wins the majority in the 2026 assembly elections. \n\nMajor political parties contesting the upcoming 2026 election include the ruling **DMK**, **AIADMK**, **TVK** (Tamilaga Vettri Kazhagam, recently launched by actor Vijay), **BJP**, and **NTK**.",
+          "model": "gemini-3.6-flash",
+          "timestamp": "2026-12-28T12:49:45.068Z"
+        }
+      ],
+      "createdAt": "2026-12-28T12:48:04.657Z",
+      "updatedAt": "2026-12-28T12:49:45.068Z"
+    },
+    {
+      "id": "conv-1798462907211",
+      "userId": "user-1789446889972-5eeaef5b",
+      "title": "Explain operating system deadlock in simple w...",
+      "messages": [
+        {
+          "id": "msg-1798462907211-u",
+          "role": "user",
+          "content": "Explain operating system deadlock in simple words.",
+          "timestamp": "2026-12-28T13:01:47.211Z"
+        },
+        {
+          "id": "msg-1798463068546-u",
+          "role": "user",
+          "content": "Explain Dijkstra algorithm with a step-by-step example",
+          "markAllocation": 8,
+          "timestamp": "2026-12-28T13:04:28.546Z"
+        },
+        {
+          "id": "msg-1798463190229-a",
+          "role": "assistant",
+          "content": "## PART A: Operating System Deadlock\n\n### 1. Definition & Simple Intuition\nA **Deadlock** is a situation in an operating system where a set of processes are permanently blocked because each process holds a resource needed by another process, and waits for a resource held by someone else. None of the processes can proceed, execute, or release their held resources.\n\n**Real-World Analogy (Traffic Gridlock):**\nImagine four cars arriving simultaneously at a four-way single-lane intersection:\n* Car 1 occupies lane A and needs lane B.\n* Car 2 occupies lane B and needs lane C.\n* Car 3 occupies lane C and needs lane D.\n* Car 4 occupies lane D and needs lane A.\n\nNo car can move forward without the other moving first. The system is completely stuck.\n\n---\n\n### 2. The 4 Necessary Conditions (Coffman Conditions)\nA deadlock occurs **if and only if** all four of the following conditions hold simultaneously in the system:\n\n| Condition | Explanation |\n| :--- | :--- |\n| **1. Mutual Exclusion** | At least one resource must be non-shareable (only one process can use it at a time). |\n| **2. Hold and Wait** | A process must be currently holding at least one resource while waiting to acquire additional resources held by other processes. |\n| **3. No Preemption** | Resources cannot be forcibly taken away from a process; they can only be released voluntarily by the process after completing its task. |\n| **4. Circular Wait** | A closed chain of processes exists ($P_0 \\rightarrow P_1 \\rightarrow P_2 \\rightarrow \\dots \\rightarrow P_0$), where process $P_0$ waits for a resource held by $P_1$, and $P_n$ waits for a resource held by $P_0$. |\n\n---\n---\n\n## PART B: Dijkstra’s Shortest Path Algorithm\n\n### 1. Overview\nDijkstra's Algorithm is a **greedy algorithm** used to find the shortest path from a single source node to all other nodes in a weighted graph with **non-negative edge weights**.\n\n* **Goal:** Find minimum total path weight from source node $S$ to every other node.\n* **Core Idea:** Maintain a running list of minimum known distances to each node, repeatedly select the unvisited node with the smallest distance, and update (relax) its neighbors.\n\n---\n\n### 2. Step-by-Step Example\n\n#### Graph Structure\nConsider a graph with **4 vertices** $\\{A, B, C, D\\}$ and weighted directed edges:\n\n```text\n       (4)\n    A -------> B\n    |         / |\n (2)|     (1)/  | (5)\n    v   v       v\n    C --------> D\n         (8)\n```\n\n* **Edges:** \n  * $(A \\rightarrow B) = 4$\n  * $(A \\rightarrow C) = 2$\n  * $(B \\rightarrow C) = 1$\n  * $(B \\rightarrow D) = 5$\n  * $(C \\rightarrow D) = 8$\n* **Source Node:** **$A$**\n\n---\n\n#### Step-by-Step Execution Table\n\n1. **Initialization:** \n   * Distance to Source ($A$) = $0$\n   * Distance to all other nodes = $\\infty$\n   * Visited Set $V = \\emptyset$\n\n| Step | Currently Processed Node | Visited Set $V$ | Distance to A | Distance to B | Distance to C | Distance to D | Actions / Edge Relaxations |\n| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |\n| **0** | *Init* | $\\emptyset$ | **0** | $\\infty$ | $\\infty$ | $\\infty$ | Initial state. |\n| **1** | **A** | $\\{A\\}$ | **0** | **4** | **2** | $\\infty$ | Pick unvisited min dist node **A** (dist 0).<br>• Neighbor $B$: $\\min(\\infty, 0+4) = 4$<br>• Neighbor $C$: $\\min(\\infty, 0+2) = 2$ |\n| **2** | **C** | $\\{A, C\\}$ | **0** | **3** | **2** | **10** | Pick unvisited min dist node **C** (dist 2).<br>• Neighbor $B$: $\\min(4, 2+1) = 3$ *(Updated!)*<br>• Neighbor $D$: $\\min(\\infty, 2+8) = 10$ |\n| **3** | **B** | $\\{A, C, B\\}$ | **0** | **3** | **2** | **8** | Pick unvisited min dist node **B** (dist 3).<br>• Neighbor $D$: $\\min(10, 3+5) = 8$ *(Updated!)* |\n| **4** | **D** | $\\{A, C, B, D\\}$| **0** | **3** | **2** | **8** | Pick unvisited min dist node **D** (dist 8).<br>No outgoing unvisited edges. |\n\n---\n\n#### Final Result (Shortest Distances from Source A)\n* **Path to A:** $A$ $\\rightarrow$ **Cost:** $0$\n* **Path to B:** $A \\rightarrow C \\rightarrow B$ $\\rightarrow$ **Cost:** $3$\n* **Path to C:** $A \\rightarrow C$ $\\rightarrow$ **Cost:** $2$\n* **Path to D:** $A \\rightarrow C \\rightarrow B \\rightarrow D$ $\\rightarrow$ **Cost:** $8$\n\n---\n\n### 3. Complexity Analysis\n\n* **Time Complexity:**\n  * **Array implementation:** $O(|V|^2)$, suitable for dense graphs.\n  * **Min-Priority Queue / Binary Heap implementation:** $O((|V| + |E|) \\log |V|)$, optimal for sparse graphs.\n* **Space Complexity:** $O(|V|)$ to store distances and visited statuses.\n* **Limitation:** Does not work with **negative edge weights** (can lead to infinite loops or incorrect shortest paths).",
+          "markAllocation": 8,
+          "model": "gemini-3.6-flash",
+          "timestamp": "2026-12-28T13:06:30.229Z"
+        },
+        {
+          "id": "msg-1798463219399-u",
+          "role": "user",
+          "content": "explain what is physics",
+          "markAllocation": 2,
+          "timestamp": "2026-12-28T13:06:59.399Z"
+        },
+        {
+          "id": "msg-1798463237229-a",
+          "role": "assistant",
+          "content": "### Definition\n**Physics** is the branch of natural science that deals with the study of **matter, energy, space, and time**, and the fundamental interactions between them to understand how the universe behaves.\n\n---\n\n### Key Points\n1. **Scope of Study:** It explores phenomena across all scales—from the subatomic and microscopic level (atoms and elementary particles) to the macroscopic and cosmological level (planets, stars, and galaxies).\n2. **Core Branches:** It includes **Classical Physics** (Mechanics, Electromagnetism, Thermodynamics, Optics) and **Modern Physics** (Quantum Mechanics, Relativity).",
+          "markAllocation": 2,
+          "model": "gemini-3.6-flash",
+          "timestamp": "2026-12-28T13:07:17.229Z"
+        },
+        {
+          "id": "msg-1798463521147-a",
+          "role": "assistant",
+          "content": "Imagine four people sitting around a small square table, and each person needs **two** chopsticks to eat, but there is only **one** chopstick placed between every adjacent pair (four chopsticks total in a circle). \n\n* Person 1 picks up the left chopstick.\n* Person 2 picks up the left chopstick.\n* Person 3 picks up the left chopstick.\n* Person 4 picks up the left chopstick.\n\nNow, every person is holding one chopstick and waiting for the person next to them to put down the other chopstick they need. But nobody will ever eat because everyone refuses to let go of what they have until they get what they want. **Everyone is stuck forever.** \n\nThat is a **deadlock** in an operating system.\n\n---\n\n### Technical Definition\nIn computer science, a **deadlock** is a situation where a set of processes are permanently blocked because each process is holding a resource and waiting for another resource acquired by some other process in the same set.\n\n### The 4 Necessary Conditions for Deadlock\nFor a deadlock to happen, all four of these conditions (known as the *Coffman conditions*) must occur at the same time:\n\n1. **Mutual Exclusion:** At least one resource must be held in a non-shareable mode (only one process can use it at a time, like our single chopstick).\n2. **Hold and Wait:** A process must currently hold at least one resource and be waiting to acquire additional resources that are being held by other processes.\n3. **No Preemption:** Resources cannot be forcibly taken away from a process. A resource can only be released voluntarily by the process holding it after it has finished its task.\n4. **Circular Wait:** A closed chain of processes exists, where Process A is waiting for a resource held by Process B, Process B is waiting for Process C, and Process Z is waiting for Process A.\n\n### How Operating Systems Handle Deadlocks\n\n1. **Ignorance (The Ostrich Algorithm):** Most general-purpose operating systems (like Windows and Linux) simply pretend deadlocks never happen. If a deadlock occurs once a month, they let the system freeze and rely on you (or the OS) to restart it. It's cost-effective because preventing deadlocks all the time slows down performance.\n2. **Prevention / Avoidance:** The OS uses strict rules or algorithms (like the **Banker's Algorithm**) to ensure the system never enters an unsafe state where a circular wait can form.\n3. **Detection and Recovery:** The OS periodically runs an algorithm to check for cycles in resource allocation graphs. If it finds a deadlock, it recovers by **killing one of the processes** or **rolling back** one of them to a previous safe state.",
+          "model": "gemini-3.5-flash-lite",
+          "timestamp": "2026-12-28T13:12:01.147Z"
+        }
+      ],
+      "createdAt": "2026-12-28T13:01:47.211Z",
+      "updatedAt": "2026-12-28T13:12:01.147Z"
     }
   ]
 }

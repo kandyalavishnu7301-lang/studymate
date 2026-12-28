@@ -508,9 +508,15 @@ export const QuizView: React.FC = () => {
               required
               value={genTopic}
               onChange={(e) => setGenTopic(e.target.value)}
-              placeholder="e.g. Deadlocks, Banker's Algorithm, Semaphore"
+              placeholder="Choose or enter a topic saved from Dashboard"
+              list="studymate-selected-topics"
               className="w-full rounded-xl border border-slate-800 bg-slate-950 p-2.5 text-xs text-white focus:border-indigo-500 focus:outline-none"
             />
+            <datalist id="studymate-selected-topics">
+              {subjects.flatMap((subject) => (subject.topics || [])).map((label) => (
+                <option key={label} value={label} />
+              ))}
+            </datalist>
           </div>
 
           <div className="grid grid-cols-2 gap-3">

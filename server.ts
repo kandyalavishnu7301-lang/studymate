@@ -8,7 +8,7 @@ import multer from 'multer';
 import { createServer as createViteServer } from 'vite';
 import { db, User, StudentProfile, Subject, StudyTask, StudySession, Note, Quiz, QuizAttempt, DSASubmission, AIConversation, AIMessage } from './server/db';
 import { requireAuth, generateToken, sanitizeUser, AuthenticatedRequest } from './server/auth';
-import { exploreSubjectAI, askAITutor, generateStudyPlanAI, generateQuizAI, explainNoteAI, analyzeNotesAI, analyzeNotesDocumentAI } from './server/gemini';
+import { exploreSubjectAI, askAITutor, generateStudyPlanAI, generateQuizAI, explainNoteAI, analyzeNotesAI, analyzeNotesDocumentAI, generateLearningPathAI, generateSelectedTopicNotesAI } from './server/gemini';
 
 // PDF and DOCX note extraction
 const pdfParse = async (buffer: Buffer) => {
@@ -711,6 +711,117 @@ app.get('/api/youtube/search', requireAuth, async (req, res) => {
   }
 });
 
+
+
+// Dashboard: generate exam-focused and complete-learning topic lists.
+app.post('/api/learning-path/generate', requireAuth, async (req: AuthenticatedRequest, res) => {
+  try {
+    const topic = String(req.body?.topic || '').trim();
+    if (!topic) return res.status(400).json({ error: 'Enter a subject or topic first.' });
+    if (topic.length > 120) return res.status(400).json({ error: 'Please keep the topic under 120 characters.' });
+    const result = await generateLearningPathAI(topic);
+    return res.json(result);
+  } catch (error: any) {
+    console.error('[Learning Path] generation failed:', error);
+    const status = Number(error?.status || error?.code || 0);
+    if (status === 429 || /RESOURCE_EXHAUSTED|quota/i.test(String(error?.message || error))) {
+      return res.status(429).json({ error: 'Gemini free-tier quota is currently exhausted. Your topic has not been saved. Please try again after the quota resets.' });
+    }
+    return res.status(503).json({ error: error?.message || 'Could not generate topics right now. Please try again.' });
+  }
+});
+
+// Save selected topics as a subject syllabus and create matching Notes entries.
+app.post('/api/learning-path/save', requireAuth, async (req: AuthenticatedRequest, res) => {
+  try {
+    const subjectName = String(req.body?.subject || '').trim();
+    const selectedTopics = Array.isArray(req.body?.topics) ? req.body.topics.map((x: any) => String(x).trim()).filter(Boolean).slice(0, 20) : [];
+    if (!subjectName || selectedTopics.length === 0) return res.status(400).json({ error: 'Select at least one topic.' });
+    const data = db.getData();
+    const now = new Date().toISOString();
+    let subject = data.subjects.find((x) => x.userId === req.user!.id && x.name.toLowerCase() === subjectName.toLowerCase());
+    if (!subject) {
+      subject = { id: `subject-${Date.now()}`, userId: req.user!.id, name: subjectName, code: '', difficulty: 'Medium', color: '#6366f1', examDate: '', progress: 0, topics: [], createdAt: now, updatedAt: now } as Subject;
+      data.subjects.push(subject);
+    }
+    subject.topics = Array.from(new Set([...(subject.topics || []), ...selectedTopics]));
+    subject.updatedAt = now;
+    db.save();
+
+    let generated: { title: string; content: string }[] = [];
+    let noteGenerationWarning = '';
+
+    try {
+      generated = await generateSelectedTopicNotesAI(subjectName, selectedTopics);
+    } catch (error: any) {
+      console.warn('[Learning Path] Notes generation unavailable:', error?.message || error);
+      noteGenerationWarning = error?.message
+        ? `Topics were added to your subject syllabus, but AI notes were not created: ${error.message}`
+        : 'Topics were added to your subject syllabus, but AI notes could not be generated. Please retry.';
+    }
+
+    const createdNotes: Note[] = [];
+
+    if (generated.length === selectedTopics.length) {
+      for (let index = 0; index < selectedTopics.length; index += 1) {
+        const topic = selectedTopics[index];
+        const aiNote = generated[index];
+
+        const alreadyExists = data.notes.some((note) =>
+          note.userId === req.user!.id &&
+          note.subjectId === subject!.id &&
+          note.title.trim().toLowerCase() === aiNote.title.trim().toLowerCase() &&
+          (note.tags || []).includes('learning-path')
+        );
+
+        if (alreadyExists) continue;
+
+        const safeTopic = encodeURIComponent(`${subjectName} ${topic}`);
+
+        const resourceLinks = `
+
+## Additional learning resources
+
+- [Google learning resources](https://www.google.com/search?q=${safeTopic})
+- [YouTube lectures](https://www.youtube.com/results?search_query=${safeTopic})
+- [NPTEL courses and notes](https://www.google.com/search?q=${safeTopic}+site%3Anptel.ac.in)
+- [MIT OpenCourseWare resources](https://www.google.com/search?q=${safeTopic}+site%3Aocw.mit.edu)`;
+
+        const nowForNote = new Date().toISOString();
+
+        const note: Note = {
+          id: `note-${Date.now()}-${index}-${Math.random().toString(36).slice(2, 8)}`,
+          userId: req.user!.id,
+          subjectId: subject!.id,
+          subjectName,
+          title: aiNote.title,
+          content: `${aiNote.content}${resourceLinks}`,
+          tags: ['learning-path', 'selected-topic'],
+          isPinned: false,
+          isFavorite: false,
+          createdAt: nowForNote,
+          updatedAt: nowForNote,
+        };
+
+        data.notes.push(note);
+        createdNotes.push(note);
+      }
+
+      if (createdNotes.length === 0) {
+        noteGenerationWarning = 'Matching learning-path notes already exist. No duplicate notes were added.';
+      }
+    } else if (!noteGenerationWarning) {
+      noteGenerationWarning = 'Topics were added to your syllabus, but complete AI notes were not returned. Please retry.';
+    }
+
+    db.save();
+    return res.status(201).json({ subject, notes: createdNotes, noteGenerationWarning });
+  } catch (error: any) {
+    console.error('[Learning Path] save failed:', error);
+    return res.status(500).json({ error: 'Could not save the selected topics.' });
+  }
+});
+
 app.post('/api/subjects/explore', requireAuth, async (req, res) => {
   try {
 
@@ -1007,12 +1118,34 @@ app.delete('/api/tasks/:id', requireAuth, (req: AuthenticatedRequest, res) => {
 app.post('/api/study-plan/generate', requireAuth, async (req: AuthenticatedRequest, res) => {
   try {
     const data = db.getData();
-    const userSubjects = data.subjects.filter((s) => s.userId === req.user!.id);
+    const userSubjects = data.subjects.filter((s) => s.userId === req.user!.id && Array.isArray(s.topics) && s.topics.length > 0);
+    if (userSubjects.length === 0) {
+      return res.status(400).json({ error: 'Choose topics from the Dashboard first. The Study Planner only schedules topics you selected.' });
+    }
     const profile = data.profiles.find((p) => p.userId === req.user!.id);
     const attempts = data.attempts.filter((a) => a.userId === req.user!.id);
 
     const weakTopics = Array.from(new Set(attempts.flatMap((a) => a.weakTopics || [])));
     const dailyHours = (profile?.dailyStudyTargetMinutes || 120) / 60;
+
+    const requestedStartDate = String(req.body?.startDate || '');
+    const datePattern = /^\d{4}-\d{2}-\d{2}$/;
+    const parsedRequestedDate = datePattern.test(requestedStartDate)
+      ? new Date(`${requestedStartDate}T12:00:00.000Z`)
+      : null;
+    const startDate = parsedRequestedDate
+      && !Number.isNaN(parsedRequestedDate.getTime())
+      && parsedRequestedDate.toISOString().slice(0, 10) === requestedStartDate
+      ? requestedStartDate
+      : (() => {
+          const now = new Date();
+          const localDate = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+          return localDate.toISOString().slice(0, 10);
+        })();
+    const startDateObj = new Date(`${startDate}T12:00:00.000Z`);
+    const nextDateObj = new Date(startDateObj);
+    nextDateObj.setUTCDate(nextDateObj.getUTCDate() + 1);
+    const nextDate = nextDateObj.toISOString().slice(0, 10);
 
     const plan = await generateStudyPlanAI({
       subjects: userSubjects.map((s) => ({
@@ -1023,41 +1156,97 @@ app.post('/api/study-plan/generate', requireAuth, async (req: AuthenticatedReque
       })),
       dailyHours,
       goal: profile?.primaryGoal || 'Excel in exams and DSA',
+      startDate,
       weakTopics,
     });
 
-    // Save generated tasks to database for today
-    const todayStr = new Date().toISOString().split('T')[0];
     const now = new Date().toISOString();
     const createdTasks: StudyTask[] = [];
+    const existingUserTasks = data.tasks.filter((task) => task.userId === req.user!.id);
+    const scheduledKeys = new Set(
+      existingUserTasks.map((task) => `${task.subjectId}|${String(task.topic || '').trim().toLowerCase()}|${task.date}`)
+    );
+    const dailyMinuteTotals = new Map<string, number>();
+    const timeSlotsByDate = new Map<string, { start: number; end: number }[]>();
+    existingUserTasks.forEach((task) => {
+      const duration = Math.max(0, Number(task.estimatedMinutes) || 0);
+      dailyMinuteTotals.set(task.date, (dailyMinuteTotals.get(task.date) || 0) + duration);
+      const toMinutes = (value: string) => {
+        const [hours, minutes] = String(value || '').split(':').map(Number);
+        return Number.isFinite(hours) && Number.isFinite(minutes) ? hours * 60 + minutes : -1;
+      };
+      const start = toMinutes(task.startTime);
+      const end = toMinutes(task.endTime);
+      if (start >= 0 && end > start) {
+        const slots = timeSlotsByDate.get(task.date) || [];
+        slots.push({ start, end });
+        timeSlotsByDate.set(task.date, slots);
+      }
+    });
+    const dailyLimitMinutes = Math.max(15, Number(profile?.dailyStudyTargetMinutes) || 120);
+    const idBase = Date.now();
 
-    plan.tasks.forEach((t: any, idx: number) => {
-      const matchedSubj = userSubjects.find((s) => s.name.toLowerCase() === (t.subjectName || '').toLowerCase());
+    (Array.isArray(plan.tasks) ? plan.tasks : []).forEach((t: any, idx: number) => {
+      const matchedSubj = userSubjects.find((s) => s.name.toLowerCase() === String(t.subjectName || '').trim().toLowerCase());
+      if (!matchedSubj || !matchedSubj.topics.includes(String(t.topic || '').trim())) return;
+
+      const taskDate = t.date === nextDate ? nextDate : startDate;
+      const topicKey = `${matchedSubj.id}|${String(t.topic).trim().toLowerCase()}|${taskDate}`;
+      if (scheduledKeys.has(topicKey)) return;
+
+      const validTime = (value: unknown) => typeof value === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
+      const startTime = validTime(t.startTime) ? t.startTime : '18:00';
+      const endTime = validTime(t.endTime) ? t.endTime : '18:45';
+      const [startHour, startMinute] = startTime.split(':').map(Number);
+      const [endHour, endMinute] = endTime.split(':').map(Number);
+      const startMinutes = startHour * 60 + startMinute;
+      const endMinutes = endHour * 60 + endMinute;
+      const timeDuration = endMinutes - startMinutes;
+      if (timeDuration <= 0) return;
+
+      const estimatedMinutes = Math.max(15, Math.min(300, Math.min(Number(t.estimatedMinutes) || timeDuration, timeDuration)));
+      const usedMinutes = dailyMinuteTotals.get(taskDate) || 0;
+      if (usedMinutes + estimatedMinutes > dailyLimitMinutes) return;
+
+      const existingSlots = timeSlotsByDate.get(taskDate) || [];
+      const overlaps = existingSlots.some((slot) => startMinutes < slot.end && endMinutes > slot.start);
+      if (overlaps) return;
+
       const newTask: StudyTask = {
-        id: `task-${Date.now()}-${idx}`,
+        id: `task-${idBase}-${idx}`,
         userId: req.user!.id,
-        subjectId: matchedSubj?.id || '',
-        subjectName: t.subjectName || 'Study Session',
-        title: t.title,
-        topic: t.topic || '',
-        startTime: t.startTime || '18:00',
-        endTime: t.endTime || '18:45',
-        date: todayStr,
-        difficulty: t.difficulty || 'Medium',
-        priority: t.priority || 'Medium',
-        estimatedMinutes: t.estimatedMinutes || 45,
+        subjectId: matchedSubj.id,
+        subjectName: matchedSubj.name,
+        title: String(t.title || `Study and practise: ${t.topic}`).trim(),
+        topic: String(t.topic).trim(),
+        startTime,
+        endTime,
+        date: taskDate,
+        difficulty: ['Easy', 'Medium', 'Hard'].includes(t.difficulty) ? t.difficulty : 'Medium',
+        priority: ['Low', 'Medium', 'High'].includes(t.priority) ? t.priority : 'Medium',
+        estimatedMinutes,
         completed: false,
         createdAt: now,
         updatedAt: now,
       };
       data.tasks.push(newTask);
       createdTasks.push(newTask);
+      scheduledKeys.add(topicKey);
+      dailyMinuteTotals.set(taskDate, usedMinutes + estimatedMinutes);
+      existingSlots.push({ start: startMinutes, end: endMinutes });
+      timeSlotsByDate.set(taskDate, existingSlots);
     });
 
     db.save();
+    const allUserTasks = data.tasks
+      .filter((task) => task.userId === req.user!.id)
+      .sort((a, b) => a.date.localeCompare(b.date) || a.startTime.localeCompare(b.startTime));
+    const scheduleSummary = createdTasks.length > 0
+      ? plan.scheduleSummary
+      : 'No new tasks were added. The topics may already be scheduled, overlap an existing task, or exceed your daily study-time target.';
     res.json({
-      scheduleSummary: plan.scheduleSummary,
-      tasks: createdTasks,
+      scheduleSummary,
+      tasks: allUserTasks,
     });
   } catch (err: any) {
     console.error('Study plan error:', err);
@@ -1428,10 +1617,20 @@ app.delete('/api/conversations/:id', requireAuth, (req: AuthenticatedRequest, re
 app.post('/api/chat', requireAuth, async (req: AuthenticatedRequest, res) => {
   try {
     const { conversationId, message, markAllocation } = req.body;
-    if (!message) {
+    if (typeof message !== 'string' || !message.trim()) {
       res.status(400).json({ error: 'Message cannot be empty' });
       return;
     }
+    if (message.length > 12000) {
+      res.status(400).json({ error: 'Message is too long. Please keep it under 12,000 characters.' });
+      return;
+    }
+
+    const cleanMessage = message.trim();
+    const parsedMarks = Number(markAllocation);
+    const safeMarkAllocation = [2, 4, 8, 16, 20].includes(parsedMarks)
+      ? parsedMarks
+      : undefined;
 
     const data = db.getData();
     const userId = req.user!.id;
@@ -1443,13 +1642,18 @@ app.post('/api/chat', requireAuth, async (req: AuthenticatedRequest, res) => {
       ? data.conversations.find((c) => c.id === conversationId && c.userId === userId)
       : null;
 
+    if (conversationId && !conv) {
+      res.status(404).json({ error: 'Conversation not found. Please start a new chat.' });
+      return;
+    }
+
     const now = new Date().toISOString();
 
     if (!conv) {
       conv = {
         id: `conv-${Date.now()}`,
         userId,
-        title: message.slice(0, 45) + (message.length > 45 ? '...' : ''),
+        title: cleanMessage.slice(0, 45) + (cleanMessage.length > 45 ? '...' : ''),
         messages: [],
         createdAt: now,
         updatedAt: now,
@@ -1457,27 +1661,36 @@ app.post('/api/chat', requireAuth, async (req: AuthenticatedRequest, res) => {
       data.conversations.push(conv);
     }
 
-    // Get prior history turns before the current message
-    const priorHistory = conv.messages.slice(0, -1).slice(-10).map((m) => ({
-      role: m.role,
-      content: m.content,
-    }));
+    // The conversation already contains all previous completed turns.
+    // Keep the latest 20 messages (up to 10 user/assistant exchanges).
+    // Do NOT use slice(0, -1): the new message has not been appended yet.
+    const priorHistory = conv.messages
+      .filter((m) =>
+        (m.role === 'user' || m.role === 'assistant') &&
+        typeof m.content === 'string' &&
+        m.content.trim().length > 0
+      )
+      .slice(-20)
+      .map((m) => ({
+        role: m.role,
+        content: m.content.trim(),
+      }));
 
-    // Append user message
+    // Append the current user message after capturing prior history.
     const userMsg: AIMessage = {
       id: `msg-${Date.now()}-u`,
       role: 'user',
-      content: message,
-      markAllocation: markAllocation ? Number(markAllocation) : undefined,
+      content: cleanMessage,
+      markAllocation: safeMarkAllocation,
       timestamp: now,
     };
     conv.messages.push(userMsg);
 
     // Call AI Tutor (dynamic live Gemini call like ChatGPT)
     const tutorResult = await askAITutor({
-      message,
+      message: cleanMessage,
       history: priorHistory,
-      markAllocation: markAllocation ? Number(markAllocation) : undefined,
+      markAllocation: safeMarkAllocation,
       profile,
       subjects,
       recentAttempts: attempts,
@@ -1487,7 +1700,7 @@ app.post('/api/chat', requireAuth, async (req: AuthenticatedRequest, res) => {
       id: `msg-${Date.now()}-a`,
       role: 'assistant',
       content: tutorResult.reply,
-      markAllocation: markAllocation ? Number(markAllocation) : undefined,
+      markAllocation: safeMarkAllocation,
       model: tutorResult.model,
       timestamp: new Date().toISOString(),
     };

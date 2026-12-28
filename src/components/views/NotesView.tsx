@@ -82,6 +82,7 @@ const studyMarkdownComponents = {
 
 export const NotesView: React.FC = () => {
   const [notes, setNotes] = useState<Note[]>([]);
+  const [readingNote, setReadingNote] = useState<Note | null>(null);
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
@@ -456,7 +457,13 @@ Your original notes and complete AI study guide have been saved permanently in S
                         {note.subjectName}
                       </span>
                     )}
-                    <h3 className="text-sm font-bold text-white">{note.title}</h3>
+                    <button
+                      type="button"
+                      onClick={() => setReadingNote(note)}
+                      className="text-left text-sm font-bold text-white hover:text-indigo-300"
+                    >
+                      {note.title}
+                    </button>
                   </div>
 
                   <div className="flex items-center space-x-1 flex-shrink-0">
@@ -654,6 +661,39 @@ Your original notes and complete AI study guide have been saved permanently in S
             </button>
           </div>
         </form>
+      </Modal>
+
+      
+      {/* FULL NOTE READER MODAL */}
+      <Modal
+        isOpen={!!readingNote}
+        onClose={() => setReadingNote(null)}
+        title={readingNote?.title || 'Study Notes'}
+        subtitle={readingNote?.subjectName || 'Full study notes'}
+        maxWidth="max-w-4xl"
+      >
+        {readingNote && (
+          <div className="max-h-[70vh] overflow-y-auto pr-2">
+            <div className="markdown-body">
+              <Markdown components={studyMarkdownComponents}>
+                {readingNote.content}
+              </Markdown>
+            </div>
+            <div className="mt-6 flex justify-end border-t border-slate-800 pt-4">
+              <button
+                type="button"
+                onClick={() => {
+                  const note = readingNote;
+                  setReadingNote(null);
+                  handleOpenEdit(note);
+                }}
+                className="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white"
+              >
+                Edit Note
+              </button>
+            </div>
+          </div>
+        )}
       </Modal>
 
       {/* AI EXPLANATION / SUMMARY MODAL */}

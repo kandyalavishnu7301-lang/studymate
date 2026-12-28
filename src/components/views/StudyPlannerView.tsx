@@ -3,11 +3,8 @@ import {
   CalendarDays,
   Plus,
   Sparkles,
-  CheckCircle2,
   Trash2,
   Clock,
-  AlertCircle,
-  Tag,
   Check,
   Edit2,
   Calendar as CalendarIcon,
@@ -16,11 +13,20 @@ import { api } from '../../api/client';
 import { StudyTask, Subject } from '../../types';
 import { Modal } from '../common/Modal';
 
+const getLocalDateString = () => {
+  const now = new Date();
+  const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+  return local.toISOString().slice(0, 10);
+};
+
 export const StudyPlannerView: React.FC = () => {
   const [tasks, setTasks] = useState<StudyTask[]>([]);
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [loading, setLoading] = useState(true);
   const [generating, setGenerating] = useState(false);
+  const [planError, setPlanError] = useState('');
+  const [planSummary, setPlanSummary] = useState('');
+  const [actionError, setActionError] = useState('');
   const [filter, setFilter] = useState<'all' | 'today' | 'pending' | 'completed'>('all');
 
   // Add / Edit Modal state
@@ -29,7 +35,7 @@ export const StudyPlannerView: React.FC = () => {
   const [title, setTitle] = useState('');
   const [topic, setTopic] = useState('');
   const [subjectId, setSubjectId] = useState('');
-  const [date, setDate] = useState(() => new Date().toISOString().split('T')[0]);
+  const [date, setDate] = useState(getLocalDateString);
   const [startTime, setStartTime] = useState('18:00');
   const [endTime, setEndTime] = useState('19:00');
   const [difficulty, setDifficulty] = useState<'Easy' | 'Medium' | 'Hard'>('Medium');
@@ -47,6 +53,7 @@ export const StudyPlannerView: React.FC = () => {
       }
     } catch (err) {
       console.error('Failed to load planner data', err);
+      setActionError(err instanceof Error ? err.message : 'Could not load your study planner.');
     } finally {
       setLoading(false);
     }
@@ -58,19 +65,23 @@ export const StudyPlannerView: React.FC = () => {
 
   const handleToggleCompleted = async (task: StudyTask) => {
     try {
+      setActionError('');
       const updated = await api.updateTask(task.id, { completed: !task.completed });
       setTasks((prev) => prev.map((t) => (t.id === task.id ? updated : t)));
     } catch (err) {
       console.error(err);
+      setActionError(err instanceof Error ? err.message : 'Could not update this task.');
     }
   };
 
   const handleDeleteTask = async (id: string) => {
     try {
+      setActionError('');
       await api.deleteTask(id);
       setTasks((prev) => prev.filter((t) => t.id !== id));
     } catch (err) {
       console.error(err);
+      setActionError(err instanceof Error ? err.message : 'Could not delete this task.');
     }
   };
 
@@ -79,7 +90,7 @@ export const StudyPlannerView: React.FC = () => {
     setTitle('');
     setTopic('');
     if (subjects.length > 0) setSubjectId(subjects[0].id);
-    setDate(new Date().toISOString().split('T')[0]);
+    setDate(getLocalDateString());
     setStartTime('18:00');
     setEndTime('19:00');
     setDifficulty('Medium');
@@ -104,6 +115,19 @@ export const StudyPlannerView: React.FC = () => {
 
   const handleSaveTask = async (e: React.FormEvent) => {
     e.preventDefault();
+    setActionError('');
+    if (!title.trim() || !topic.trim()) {
+      setActionError('Please enter both a task title and topic.');
+      return;
+    }
+    if (endTime <= startTime) {
+      setActionError('End time must be later than start time.');
+      return;
+    }
+    if (!Number.isFinite(estimatedMinutes) || estimatedMinutes < 15 || estimatedMinutes > 300) {
+      setActionError('Duration must be between 15 and 300 minutes.');
+      return;
+    }
     const selSubject = subjects.find((s) => s.id === subjectId);
     const subjectName = selSubject ? selSubject.name : 'Computer Science';
 
@@ -141,22 +165,27 @@ export const StudyPlannerView: React.FC = () => {
       setIsModalOpen(false);
     } catch (err) {
       console.error(err);
+      setActionError(err instanceof Error ? err.message : 'Could not save this task.');
     }
   };
 
   const handleGenerateAIStudyPlan = async () => {
     setGenerating(true);
+    setPlanError('');
+    setPlanSummary('');
     try {
-      const res = await api.generateAIStudyPlan();
+      const res = await api.generateAIStudyPlan(getLocalDateString());
       setTasks(res.tasks);
-    } catch (err) {
+      setPlanSummary(res.scheduleSummary || 'Your study timetable has been updated.');
+    } catch (err: any) {
       console.error('Failed to generate AI plan', err);
+      setPlanError(err?.message || 'Could not generate a study plan.');
     } finally {
       setGenerating(false);
     }
   };
 
-  const todayStr = new Date().toISOString().split('T')[0];
+  const todayStr = getLocalDateString();
   const filteredTasks = tasks.filter((t) => {
     if (filter === 'today') return t.date === todayStr;
     if (filter === 'pending') return !t.completed;
@@ -200,6 +229,10 @@ export const StudyPlannerView: React.FC = () => {
           </button>
         </div>
       </div>
+
+      {planError && <div className="rounded-xl border border-amber-500/20 bg-amber-500/10 p-3 text-xs text-amber-200">{planError}</div>}
+      {planSummary && <div className="rounded-xl border border-indigo-500/20 bg-indigo-500/10 p-3 text-xs leading-5 text-indigo-200">{planSummary}</div>}
+      {actionError && <div className="rounded-xl border border-rose-500/20 bg-rose-500/10 p-3 text-xs text-rose-200">{actionError}</div>}
 
       {/* METRICS & COMPLETION BAR */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">

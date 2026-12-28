@@ -15,6 +15,9 @@ import {
   Timer,
   CheckCircle2,
   TrendingUp,
+  Search,
+  Loader2,
+  CheckSquare,
 } from 'lucide-react';
 import { api } from '../../api/client';
 import { DashboardData } from '../../types';
@@ -29,6 +32,12 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
   const [data, setData] = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [topicInput, setTopicInput] = useState('');
+  const [discoveringTopics, setDiscoveringTopics] = useState(false);
+  const [savingTopics, setSavingTopics] = useState(false);
+  const [learningPath, setLearningPath] = useState<{ subject: string; overview: string; examTopics: { name: string; description: string; difficulty: string; priority: string }[]; completeTopics: { name: string; description: string; difficulty: string; priority: string }[] } | null>(null);
+  const [selectedTopics, setSelectedTopics] = useState<string[]>([]);
+  const [topicNotice, setTopicNotice] = useState('');
 
   const fetchDashboard = async () => {
     try {
@@ -45,6 +54,42 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
   useEffect(() => {
     fetchDashboard();
   }, []);
+
+  const handleDiscoverTopics = async () => {
+    const topic = topicInput.trim();
+    if (!topic || discoveringTopics) return;
+    try {
+      setDiscoveringTopics(true);
+      setTopicNotice('');
+      setSelectedTopics([]);
+      const result = await api.generateLearningPath(topic);
+      setLearningPath(result);
+    } catch (err: any) {
+      setTopicNotice(err?.message || 'Unable to generate topics. Please try again.');
+    } finally {
+      setDiscoveringTopics(false);
+    }
+  };
+
+  const toggleLearningTopic = (name: string) => {
+    setSelectedTopics((current) => current.includes(name) ? current.filter((x) => x !== name) : [...current, name]);
+  };
+
+  const handleSaveLearningTopics = async () => {
+    if (!learningPath || selectedTopics.length === 0 || savingTopics) return;
+    try {
+      setSavingTopics(true);
+      const result = await api.saveLearningTopics(learningPath.subject, selectedTopics);
+      setTopicNotice(result.notes.length > 0
+        ? `${result.notes.length} study note(s) saved successfully and the selected topics were added to your subject syllabus.${result.noteGenerationWarning ? ` ${result.noteGenerationWarning}` : ''}`
+        : `Selected topics were added to your subject syllabus, but no new study notes were created. ${result.noteGenerationWarning || 'Please retry note generation.'}`);
+    } catch (err: any) {
+      setTopicNotice(err?.message || 'Unable to save selected topics.');
+    } finally {
+      setSavingTopics(false);
+    }
+  };
+
 
   if (loading) {
     return (
@@ -116,7 +161,49 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
         </div>
       </div>
 
-      {/* CORE STATS GRID */}
+
+
+      {/* TOPIC-FIRST LEARNING HUB */}
+      <section className="rounded-3xl border border-indigo-500/25 bg-gradient-to-br from-indigo-950/50 via-slate-900/80 to-slate-900/70 p-5 sm:p-6 shadow-xl">
+        <div className="flex items-start gap-3 mb-4">
+          <div className="rounded-xl bg-indigo-500/15 p-2.5 text-indigo-300"><BookOpen className="h-5 w-5" /></div>
+          <div>
+            <h3 className="text-lg font-bold text-white">What do you want to study today?</h3>
+            <p className="mt-1 text-xs text-slate-400">Enter a subject or topic. StudyMate separates university exam preparation from a complete beginner-to-advanced learning path.</p>
+          </div>
+        </div>
+        <div className="flex flex-col sm:flex-row gap-2">
+          <input value={topicInput} onChange={(e) => setTopicInput(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') void handleDiscoverTopics(); }} placeholder="Example: Operating Systems, Deadlocks, Python, VLSI..." className="min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-950/80 px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none focus:border-indigo-500" />
+          <button onClick={() => void handleDiscoverTopics()} disabled={!topicInput.trim() || discoveringTopics} className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-xs font-bold text-white hover:bg-indigo-500 disabled:opacity-50">
+            {discoveringTopics ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}{discoveringTopics ? 'Finding topics...' : 'Find important topics'}
+          </button>
+        </div>
+        {topicNotice && <p className="mt-3 rounded-xl border border-indigo-500/20 bg-indigo-500/10 p-3 text-xs text-indigo-200">{topicNotice}</p>}
+        {learningPath && <div className="mt-5 space-y-4">
+          <div><h4 className="font-bold text-white">{learningPath.subject}</h4><p className="mt-1 text-xs leading-6 text-slate-400">{learningPath.overview}</p></div>
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+            {[{ title: 'University exam-focused topics', subtitle: 'High-yield concepts and exam preparation', items: learningPath.examTopics, accent: 'text-amber-300' }, { title: 'Complete learning path', subtitle: 'Prerequisites through advanced understanding', items: learningPath.completeTopics, accent: 'text-emerald-300' }].map((group) => (
+              <div key={group.title} className="rounded-2xl border border-slate-700/80 bg-slate-950/55 p-4">
+                <h4 className={`text-sm font-bold ${group.accent}`}>{group.title}</h4><p className="mt-1 mb-3 text-[11px] text-slate-500">{group.subtitle}</p>
+                <div className="space-y-2 max-h-80 overflow-y-auto pr-1">
+                  {group.items.map((item) => <label key={`${group.title}-${item.name}`} className="flex cursor-pointer gap-3 rounded-xl border border-slate-800 bg-slate-900/70 p-3 hover:border-indigo-500/40">
+                    <input type="checkbox" checked={selectedTopics.includes(item.name)} onChange={() => toggleLearningTopic(item.name)} className="mt-1 h-4 w-4 accent-indigo-500" />
+                    <span className="min-w-0"><span className="block text-xs font-semibold text-slate-100">{item.name}</span><span className="mt-1 block text-[11px] leading-5 text-slate-400">{item.description}</span><span className="mt-1 block text-[10px] text-slate-500">{item.difficulty} • {item.priority} priority</span></span>
+                  </label>)}
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-slate-800 pt-4">
+            <p className="text-xs text-slate-400">{selectedTopics.length} topic(s) selected. Selected topics will be added to your Subjects, Notes, Planner and Quiz topic choices.</p>
+            <button onClick={() => void handleSaveLearningTopics()} disabled={selectedTopics.length === 0 || savingTopics} className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-xs font-bold text-white hover:bg-emerald-500 disabled:opacity-50">
+              {savingTopics ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckSquare className="h-4 w-4" />}{savingTopics ? 'Saving topics and notes...' : 'Save selected topics & create notes'}
+            </button>
+          </div>
+        </div>}
+      </section>
+
+            {/* CORE STATS GRID */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard
           title="Daily Study Streak"
@@ -165,81 +252,6 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* LEFT 2 COLUMNS: Today's Tasks & Subject Progress */}
         <div className="lg:col-span-2 space-y-6">
-          {/* TODAY'S STUDY TASKS */}
-          <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 backdrop-blur-md">
-            <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-800/80">
-              <div className="flex items-center space-x-2">
-                <Calendar className="h-4 w-4 text-indigo-400" />
-                <h3 className="text-sm font-bold text-white">Today's Study Plan & Tasks</h3>
-              </div>
-              <button
-                onClick={() => onNavigate('planner')}
-                className="text-xs font-semibold text-indigo-400 hover:text-indigo-300 flex items-center space-x-1"
-              >
-                <span>Full Timetable</span>
-                <ArrowRight className="h-3 w-3" />
-              </button>
-            </div>
-
-            {data.todayTasks.length === 0 ? (
-              <div className="text-center py-8 text-xs text-slate-400">
-                <p>No study tasks scheduled for today.</p>
-                <button
-                  onClick={() => onNavigate('planner')}
-                  className="mt-3 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white"
-                >
-                  Generate AI Study Plan
-                </button>
-              </div>
-            ) : (
-              <div className="space-y-2.5">
-                {data.todayTasks.map((task) => (
-                  <div
-                    key={task.id}
-                    className={`flex items-center justify-between p-3 rounded-xl border transition-all ${
-                      task.completed
-                        ? 'border-slate-800/50 bg-slate-950/40 text-slate-500'
-                        : 'border-slate-800 bg-slate-950/80 hover:border-slate-700'
-                    }`}
-                  >
-                    <div className="flex items-center space-x-3">
-                      <div
-                        className={`h-5 w-5 rounded-md flex items-center justify-center border ${
-                          task.completed
-                            ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-400'
-                            : 'border-slate-700 text-transparent'
-                        }`}
-                      >
-                        <CheckCircle2 className="h-3.5 w-3.5" />
-                      </div>
-                      <div>
-                        <p className={`text-xs font-semibold ${task.completed ? 'line-through text-slate-500' : 'text-white'}`}>
-                          {task.title}
-                        </p>
-                        <p className="text-[11px] text-slate-400">
-                          {task.subjectName} • {task.topic} ({task.estimatedMinutes} mins)
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center space-x-2 text-[10px]">
-                      <span className="font-mono text-slate-400">{task.startTime} - {task.endTime}</span>
-                      <span
-                        className={`px-2 py-0.5 rounded font-semibold ${
-                          task.priority === 'High'
-                            ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20'
-                            : 'bg-indigo-500/10 text-indigo-400 border border-indigo-500/20'
-                        }`}
-                      >
-                        {task.priority}
-                      </span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-
           {/* SUBJECTS & SYLLABUS OVERVIEW */}
           <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 backdrop-blur-md">
             <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-800/80">
